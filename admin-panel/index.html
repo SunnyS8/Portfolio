@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AI Admin — админка для агентов и базы знаний</title>
+  <style>
+    :root {
+      --bg: #f4f6fb; --card: #ffffff; --border: #e5e7eb;
+      --text: #111827; --muted: #6b7280; --accent: #4f46e5;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif;
+      background: var(--bg); color: var(--text);
+    }
+    .wrap { max-width: 1100px; margin: 0 auto; padding: 40px 24px 60px; }
+    .back { color: var(--accent); text-decoration: none; font-size: 14px; }
+    h1 { font-size: 28px; margin: 12px 0 8px; }
+    .sub { color: var(--muted); margin: 0 0 24px; }
+    .card {
+      background: var(--card); border: 1px solid var(--border);
+      border-radius: 12px; padding: 20px 24px; margin-bottom: 16px;
+    }
+    .card h2 { font-size: 16px; margin: 0 0 12px; }
+    .meta { color: var(--muted); font-size: 14px; line-height: 1.6; margin: 0 0 12px; }
+    .meta:last-child { margin-bottom: 0; }
+    .shots { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 16px; }
+    figure { margin: 0; }
+    img { width: 100%; border: 1px solid var(--border); border-radius: 10px; display: block; }
+    figcaption { color: var(--muted); font-size: 13px; margin-top: 8px; }
+    code { background: #f3f4f6; padding: 2px 6px; border-radius: 6px; font-size: 13px; }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <a class="back" href="/Portfolio/">← к портфолио</a>
+    <h1>AI Admin — админка для агентов и базы знаний</h1>
+    <p class="sub">Внутренний интерфейс для управления ИИ-агентами, базой знаний, пользователями, логами и настройками.</p>
+
+    <div class="card">
+      <h2>Что внутри</h2>
+      <p class="meta">
+        Дашборд со статистикой и последними событиями; агенты (создание, редактирование, удаление,
+        тестовый запуск); база знаний по разделам; пользователи с ролями (администратор, менеджер,
+        наблюдатель); журнал логов всех действий; настройки (модель по умолчанию, temperature,
+        max tokens, API-ключ). Каждое действие пишется в лог.
+      </p>
+      <p class="meta">
+        Стек: <code>Python · Flask · SQLite</code> на бэкенде, <code>HTML/CSS/JS</code> на фронтенде.
+        Локальная демо-версия без авторизации — собрана, чтобы показать полный цикл разработки
+        админки от базы данных до интерфейса. Для реальной эксплуатации добавляется вход
+        и разграничение прав.
+      </p>
+    </div>
+
+    <div class="card">
+      <h2>Скриншоты</h2>
+      <div class="shots">
+        <figure>
+          <img src="screenshots/dashboard.png" alt="AI Admin — дашборд" loading="lazy" />
+          <figcaption>дашборд · счётчики и последние события</figcaption>
+        </figure>
+        <figure>
+          <img src="screenshots/agents.png" alt="AI Admin — агенты" loading="lazy" />
+          <figcaption>агенты · роли, модели, статусы</figcaption>
+        </figure>
+        <figure>
+          <img src="screenshots/knowledge-base.png" alt="AI Admin — база знаний" loading="lazy" />
+          <figcaption>база знаний · документы по разделам</figcaption>
+        </figure>
+        <figure>
+          <img src="screenshots/users.png" alt="AI Admin — пользователи" loading="lazy" />
+          <figcaption>пользователи · роли и статусы</figcaption>
+        </figure>
+        <figure>
+          <img src="screenshots/logs.png" alt="AI Admin — логи" loading="lazy" />
+          <figcaption>логи · журнал действий</figcaption>
+        </figure>
+        <figure>
+          <img src="screenshots/settings.png" alt="AI Admin — настройки" loading="lazy" />
+          <figcaption>настройки · модель, temperature, токены, API-ключ</figcaption>
+        </figure>
+      </div>
+    </div>
+  </div>
+</body>
+</html>
