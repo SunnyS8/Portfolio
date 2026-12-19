@@ -1,0 +1,252 @@
+<!DOCTYPE html>
+<html lang="ru" data-theme="dark">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Отчётность в Битрикс24: 32 отчёта, дедлайны и уведомления в чат — рабочий кейс</title>
+<meta name="description" content="Рабочий кейс: система регулярной отчётности для коммерческого департамента в Битрикс24 — 32 отчёта с правилами сроков и статусом «Просрочено», уведомления о загрузке в чат мессенджера, генератор инструкций в DOCX, мобильная версия. Компания обезличена." />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="../styles.css" />
+<style>
+  .lead { color: var(--muted); max-width: 780px; }
+  .demo-note {
+    display: flex; gap: 12px; align-items: flex-start;
+    border: 1px dashed color-mix(in srgb, var(--accent-2) 45%, transparent);
+    background: color-mix(in srgb, var(--accent-2) 8%, transparent);
+    border-radius: var(--radius); padding: 16px 18px; margin: 22px 0 0;
+    max-width: 830px; font-size: 14.5px; color: var(--muted);
+  }
+  .demo-note strong { color: var(--accent-2); }
+
+  .panel {
+    border: 1px solid var(--line); border-left: 3px solid var(--accent);
+    border-radius: 0 var(--radius) var(--radius) 0;
+    background: color-mix(in srgb, var(--bg-soft) 70%, transparent);
+    padding: 22px 24px; max-width: 830px; margin-top: 24px;
+  }
+  .panel p { margin: 0 0 12px; color: var(--muted); }
+  .panel p:last-child { margin-bottom: 0; }
+  .panel strong { color: var(--text); }
+
+  .stats { display: flex; flex-wrap: wrap; gap: 14px; margin-top: 22px; }
+  .stat {
+    border: 1px solid var(--line); border-radius: 12px;
+    background: color-mix(in srgb, var(--card) 80%, transparent);
+    padding: 14px 18px; min-width: 150px; font-family: var(--font-mono);
+  }
+  .stat b { display: block; font-size: 21px; color: var(--accent); }
+  .stat span { font-size: 12.5px; color: var(--muted); }
+
+  .steps { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 16px; margin-top: 24px; }
+  .step {
+    border: 1px solid var(--line); border-radius: var(--radius);
+    background: color-mix(in srgb, var(--card) 82%, transparent); padding: 18px;
+  }
+  .step .num { font-family: var(--font-mono); font-size: 12px; color: var(--accent); font-weight: 700; }
+  .step h4 { margin: 6px 0; font-size: 15px; }
+  .step p { margin: 0; color: var(--muted); font-size: 13.5px; }
+
+  .table-wrap { overflow-x: auto; margin-top: 24px; border: 1px solid var(--line); border-radius: var(--radius); }
+  table { border-collapse: collapse; width: 100%; font-size: 13.5px; min-width: 640px; }
+  th, td { padding: 11px 12px; text-align: left; border-bottom: 1px solid var(--line); }
+  th {
+    font-family: var(--font-mono); font-size: 11.5px; text-transform: uppercase;
+    letter-spacing: .4px; color: var(--comment); background: color-mix(in srgb, var(--bg-soft) 80%, transparent);
+    position: sticky; top: 0;
+  }
+  tbody tr:last-child td { border-bottom: none; }
+  tbody tr:hover { background: color-mix(in srgb, var(--accent) 5%, transparent); }
+  td.num, th.num { font-family: var(--font-mono); text-align: right; }
+  .bar { display: flex; height: 8px; border-radius: 4px; overflow: hidden; margin-top: 18px; background: var(--line); }
+  .bar i { display: block; height: 100%; }
+  .legend { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 8px; font-size: 12px; color: var(--muted); font-family: var(--font-mono); }
+  .legend i { display: inline-block; width: 9px; height: 9px; border-radius: 2px; margin-right: 5px; }
+</style>
+</head>
+<body>
+
+<canvas id="fluid" aria-hidden="true"></canvas>
+
+<header class="nav" id="top">
+  <div class="nav__inner">
+    <a href="../" class="nav__logo">александра<span>.dev</span></a>
+    <nav class="nav__links" id="navLinks">
+      <a href="#was">Что было</a>
+      <a href="#done">Что сделала</a>
+      <a href="#insight">Инсайты</a>
+      <a href="#scope">Рамка</a>
+    </nav>
+    <div class="nav__actions">
+      <button class="theme-toggle" id="themeToggle" aria-label="Переключить тему" title="Светлая / тёмная тема">
+        <span class="theme-toggle__icon">◐</span>
+      </button>
+      <a href="../#contact" class="btn btn--primary nav__cta">Связаться</a>
+      <button class="nav__burger" id="navBurger" aria-label="Меню">≡</button>
+    </div>
+  </div>
+</header>
+
+<section class="hero" id="about">
+  <div class="hero__grid"></div>
+  <div class="hero__inner">
+    <div class="hero__text" style="max-width: 860px;">
+      <span class="badge"><span class="badge__dot"></span> рабочий кейс · компания обезличена</span>
+      <p class="hero__comment">// Битрикс24 · регулярная отчётность · уведомления</p>
+      <h1 class="hero__title">32 отчёта,<br />которые приходят сами</h1>
+      <p class="hero__sub" style="max-width: 780px;">
+        Система регулярной отчётности коммерческого департамента в приложении
+        Битрикс24: правила сроков для 32 отчётов, статус «Просрочено»,
+        уведомления о загрузке в чат мессенджера, генератор инструкций в DOCX
+        и мобильная версия. От первых правок до боевой готовности — два рабочих дня.
+      </p>
+      <div class="hero__actions">
+        <a href="#done" class="btn btn--primary">что сделано</a>
+        <a href="../" class="btn btn--ghost">← портфолио</a>
+      </div>
+      <div class="demo-note">
+        <span>⚠</span>
+        <span><strong>Честная рамка.</strong> Компания и названия отчётов обезличены.
+        Цифры — фактические: 32 отчёта, распределение по периодам, объёмы правок —
+        из рабочего репозитория проекта. Отчётность собиралась и обновлялась
+        в живой системе Битрикс24, а не на демо-данных.</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<main class="container">
+
+  <section id="was" class="section">
+    <h2 class="section__title">Что было</h2>
+    <p class="lead">Регулярная отчётность департамента существовала, но без правил:
+      кто когда сдаёт, что просрочено, кто об этом знает — держалось в головах
+      и в переписке. Отчёт, загруженный с опозданием, был неотличим от отчёта,
+      который вообще не ждали.</p>
+
+    <div class="panel">
+      <p><strong>Задача.</strong> Собрать в приложении Битрикс24 систему,
+        где у каждого регулярного отчёта есть владелец, срок, статус и понятный
+        сигнал о просрочке — без ручного контроля «напомнил — не напомнил».</p>
+      <p><strong>Ограничение.</strong> Два рабочих дня и живая система:
+        изменения вносились прямо в рабочее окружение, поэтому перед каждым
+        изменением сохранялся серверный бэкап — откат был возможен в любой момент.</p>
+    </div>
+  </section>
+
+  <section id="done" class="section">
+    <h2 class="section__title">Что сделала</h2>
+    <p class="lead">32 регулярных отчёта получили правила: периодичность,
+      сроки, статусы и уведомления. Распределение по периодам:</p>
+
+    <div class="stats">
+      <div class="stat"><b>32</b><span>регулярных отчёта</span></div>
+      <div class="stat"><b>4</b><span>периодичности: день / неделя / месяц / квартал</span></div>
+      <div class="stat"><b>2 дня</b><span>от первых правок до боевой готовности</span></div>
+      <div class="stat"><b>3 формата</b><span>инструкций: MD / DOCX / TXT</span></div>
+    </div>
+
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>Периодичность</th>
+            <th class="num">Отчётов</th>
+            <th>Что задано правилами</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr><td>Ежедневные</td><td class="num">6</td><td>срок внутри дня, статус «Просрочено» при пропуске</td></tr>
+          <tr><td>Еженедельные</td><td class="num">11</td><td>день недели, автозагрузка на Общий диск</td></tr>
+          <tr><td>Ежемесячные</td><td class="num">7</td><td>число месяца, контроль наличия файла</td></tr>
+          <tr><td>Ежеквартальные</td><td class="num">8</td><td>квартальный дедлайн, напоминание заранее</td></tr>
+        </tbody>
+      </table>
+      <div class="bar" aria-hidden="true">
+        <i style="width:19%;background:var(--accent-2)"></i>
+        <i style="width:34%;background:var(--accent)"></i>
+        <i style="width:22%;background:#ffb74d"></i>
+        <i style="width:25%;background:var(--comment)"></i>
+      </div>
+      <div class="legend">
+        <span><i style="background:var(--accent-2)"></i>день (6)</span>
+        <span><i style="background:var(--accent)"></i>неделя (11)</span>
+        <span><i style="background:#ffb74d"></i>месяц (7)</span>
+        <span><i style="background:var(--comment)"></i>квартал (8)</span>
+      </div>
+    </div>
+
+    <div class="steps">
+      <div class="step"><span class="num">01</span><h4>Правила и статусы</h4><p>Для каждого отчёта заданы периодичность, срок и статус. Пропущенный срок — статус «Просрочено», а не тишина.</p></div>
+      <div class="step"><span class="num">02</span><h4>Загрузка на Общий диск</h4><p>Готовые отчёты попадают на Общий диск по правилам — без ручного переноса файлов.</p></div>
+      <div class="step"><span class="num">03</span><h4>Уведомления в чат</h4><p>Сначала уведомления о загрузке отчётов, затем перевод их в чат мессенджера — туда, где команда и так находится.</p></div>
+      <div class="step"><span class="num">04</span><h4>Инструкции генератором</h4><p>Генератор собирает инструкции по отчётности в DOCX (плюс MD и TXT). Документация обновляется из тех же данных, что и система.</p></div>
+      <div class="step"><span class="num">05</span><h4>Мобильная версия</h4><p>Отчётность адаптирована под мобильные устройства: просрочку видно с телефона, а не только с рабочего компьютера.</p></div>
+      <div class="step"><span class="num">06</span><h4>Бэкап перед правкой</h4><p>Каждое изменение в живой системе — после сохранения серверного бэкапа. Откат в любой момент.</p></div>
+    </div>
+
+    <div class="panel">
+      <p><strong>Объём правок в репозитории:</strong> уведомления о загрузке отчётов —
+        +171 строка, перевод уведомлений в чат — +508 строк, генератор инструкций
+        и сами инструкции — отдельным слоем, мобильная адаптация — +472 строки.
+        Рабочие скрипты на Python и PowerShell, реестры сотрудников и подразделений
+        (719 и 1462 записи) — структура, на которой держатся распределения и адресаты.</p>
+    </div>
+  </section>
+
+  <section id="insight" class="section">
+    <h2 class="section__title">Инсайты</h2>
+
+    <div class="panel">
+      <p><strong>Отчёт, которого никто не видит вовремя, не существует.</strong>
+        Проблема была не в самих отчётах — они были. Проблема была в видимости:
+        просроченный файл неотличим от вовремя загруженного, пока кто-то не проверит
+        руками. Поэтому статус «Просрочено» и уведомления оказались важнее
+        самих отчётов: система отвечает за сигнал, а не за хранение.</p>
+      <p><strong>Уведомление живёт там, где живёт команда.</strong>
+        Первый вариант уведомлений решал задачу технически, но не человечески:
+        сообщение должно приходить в чат, которым команда пользуется и так,
+        иначе его не прочитают — и система снова станет невидимой.</p>
+      <p><strong>Документация тоже должна собираться автоматически.</strong>
+        Инструкция, написанная руками, устаревает первой. Генератор собирает её
+        из тех же данных, что и саму систему: поменялись правила — поменялась
+        и инструкция. Три формата (MD, DOCX, TXT) — под разные способы чтения
+        и хранения.</p>
+    </div>
+  </section>
+
+  <section id="scope" class="section">
+    <h2 class="section__title">Что здесь моё, а что нет</h2>
+    <div class="panel">
+      <p><strong>Моё (проверяется по репозиторию):</strong> правила периодичности
+        и сроков для 32 отчётов, статусы, уведомления о загрузке и их перевод в чат,
+        генератор инструкций в DOCX, мобильная адаптация, бэкапы перед каждой
+        правкой. Всё это — мои коммиты в рабочем репозитории проекта.</p>
+      <p><strong>Ограничения:</strong> список получателей уведомлений задан
+        временный — при смене команды его нужно обновить. Правила сроков настроены
+        вручную: новая периодичность добавляется правкой, а не самообучением.
+        Область применения — конкретная система Битрикс24 этой компании.</p>
+      <p><strong>Смежный опыт:</strong> та же логика «сигнал вместо тишины»
+        в моём автоматизированном отчёте (неделя ручной работы → один день
+        с оповещением о расхождениях) и в агенте контекстной рекламы
+        (детектор аномалий с порогами).</p>
+    </div>
+    <div class="hero__actions" style="margin-top: 26px;">
+      <a href="../" class="btn btn--primary">← все проекты</a>
+      <a href="../#contact" class="btn btn--ghost">связаться</a>
+    </div>
+  </section>
+
+</main>
+
+<footer class="footer">
+  <p>© 2026 Александра Сарычева · рабочий кейс, компания обезличена · статический сайт на GitHub Pages</p>
+</footer>
+
+<script src="../main.js"></script>
+<script>window.ga = function () {};</script>
+<script src="../assets/fluid.js"></script>
+<script src="../assets/fluid-init.js"></script>
+</body>
+</html>
