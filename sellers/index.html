@@ -3,8 +3,8 @@
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-<title>РђРІС‚РѕРјР°С‚РёР·Р°С†РёСЏ РґР»СЏ СЃРµР»Р»РµСЂРѕРІ Ozon / WB вЂ” n8n, РѕС‚С‡С‘С‚С‹, СѓРІРµРґРѕРјР»РµРЅРёСЏ</title>
-<meta name="description" content="РќР°СЃС‚СЂРѕР№РєР° Р°РІС‚РѕРјР°С‚РёР·Р°С†РёРё РґР»СЏ РїСЂРѕРґР°РІС†РѕРІ Ozon Рё Wildberries: РјРѕРЅРёС‚РѕСЂРёРЅРі С†РµРЅ, СѓРІРµРґРѕРјР»РµРЅРёСЏ Рѕ Р·Р°РєР°Р·Р°С…, С‡РµСЂРЅРѕРІРёРєРё РѕС‚РІРµС‚РѕРІ РЅР° РѕС‚Р·С‹РІС‹, С„РёРЅРѕС‚С‡С‘С‚С‹ РІ Google Sheets/Telegram. Р”РµРјРѕ-СЃС†РµРЅР°СЂРёРё РЅР° n8n." />
+<title>Автоматизация для селлеров Ozon / WB / Avito — n8n, отчёты, уведомления</title>
+<meta name="description" content="Настройка автоматизации для продавцов Ozon, Wildberries и Avito: мониторинг цен, уведомления о заказах и сообщениях, черновики ответов на отзывы, финотчёты в Google Sheets/Telegram. Сценарии на n8n." />
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet" />
@@ -30,6 +30,13 @@
   .panel strong { color: var(--text); }
   .panel code { font-family: var(--font-mono); color: var(--accent); font-size: 13.5px; }
 
+  .platforms { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 20px; }
+  .platform-tag {
+    font-family: var(--font-mono); font-size: 12.5px; padding: 7px 12px; border-radius: 999px;
+    border: 1px solid var(--line); color: var(--text); background: color-mix(in srgb, var(--bg-soft) 70%, transparent);
+  }
+  .platform-tag b { color: var(--accent); font-weight: 600; }
+
   .pain-grid { display: grid; grid-template-columns: repeat(2, minmax(0,1fr)); gap: 18px; margin-top: 24px; }
   @media (max-width: 760px) { .pain-grid { grid-template-columns: 1fr; } }
   .pain {
@@ -54,6 +61,10 @@
     font-family: var(--font-mono); font-size: 11px; padding: 4px 8px; border-radius: 999px;
     border: 1px solid color-mix(in srgb, var(--accent-2) 45%, transparent);
     color: var(--accent-2); background: color-mix(in srgb, var(--accent-2) 8%, transparent); white-space: nowrap;
+  }
+  .flow__badge--plan {
+    border-color: color-mix(in srgb, var(--accent) 40%, transparent);
+    color: var(--accent); background: color-mix(in srgb, var(--accent) 8%, transparent);
   }
   .flow h3 { margin: 4px 0 0; font-size: 18px; }
   .flow__route {
@@ -114,15 +125,15 @@
     <div class="container nav">
       <a class="brand" href="https://sunnys8.github.io/Portfolio/">
         <span class="brand__dot"></span>
-        <span>Р°Р»РµРєСЃР°РЅРґСЂР°.dev</span>
+        <span>александра.dev</span>
       </a>
-      <button class="nav__toggle" aria-label="РћС‚РєСЂС‹С‚СЊ РјРµРЅСЋ" aria-expanded="false">в‰Ў</button>
-      <nav class="nav__links" aria-label="РќР°РІРёРіР°С†РёСЏ">
-        <a href="#pains">Р‘РѕР»Рё</a>
-        <a href="#solutions">Р§С‚Рѕ РЅР°СЃС‚СЂР°РёРІР°СЋ</a>
-        <a href="#process">РљР°Рє СЂР°Р±РѕС‚Р°СЋ</a>
-        <a href="#price">РЎС‚РѕРёРјРѕСЃС‚СЊ</a>
-        <a href="#contact" class="nav__cta">РќР°РїРёСЃР°С‚СЊ</a>
+      <button class="nav__toggle" aria-label="Открыть меню" aria-expanded="false">≡</button>
+      <nav class="nav__links" aria-label="Навигация">
+        <a href="#pains">Задачи</a>
+        <a href="#solutions">Сценарии</a>
+        <a href="#process">Как работаю</a>
+        <a href="#price">Стоимость</a>
+        <a href="#contact" class="nav__cta">Написать</a>
       </nav>
     </div>
   </header>
@@ -131,42 +142,48 @@
     <section class="hero">
       <div class="container hero__inner">
         <div class="hero__copy">
-          <p class="eyebrow"><span class="eyebrow__line"></span>n8n В· Ozon / WB В· Р°РІС‚РѕРјР°С‚РёР·Р°С†РёСЏ РґР»СЏ СЃРµР»Р»РµСЂРѕРІ</p>
-          <p class="hero__tag">// РјРµРЅСЊС€Рµ СЂСѓС‡РЅРѕР№ СЂСѓС‚РёРЅС‹ РІ РєР°Р±РёРЅРµС‚Рµ РїСЂРѕРґР°РІС†Р°</p>
-          <h1>РђРІС‚РѕРјР°С‚РёР·Р°С†РёСЏ<br><span class="accent">РґР»СЏ СЃРµР»Р»РµСЂРѕРІ</span></h1>
+          <p class="eyebrow"><span class="eyebrow__line"></span>n8n · Ozon / Wildberries / Avito</p>
+          <p class="hero__tag">// автоматизация рутины продавца</p>
+          <h1>Автоматизация<br><span class="accent">для селлеров</span></h1>
           <p class="hero__subtitle">alexandra@sellers:~$ what_can_you_do</p>
-          <p class="hero__lead">РќР°СЃС‚СЂР°РёРІР°СЋ СЃС†РµРЅР°СЂРёРё, РєРѕС‚РѕСЂС‹Рµ Р·Р°Р±РёСЂР°СЋС‚ СЂСѓС‚РёРЅСѓ: РјРѕРЅРёС‚РѕСЂРёРЅРі С†РµРЅ, СѓРІРµРґРѕРјР»РµРЅРёСЏ Рѕ Р·Р°РєР°Р·Р°С…, С‡РµСЂРЅРѕРІРёРєРё РѕС‚РІРµС‚РѕРІ РЅР° РѕС‚Р·С‹РІС‹, С„РёРЅРѕС‚С‡С‘С‚С‹ РІ С‚Р°Р±Р»РёС†Сѓ РёР»Рё Telegram. Р Р°Р±РѕС‚Р°СЋ С‡РµСЂРµР· n8n Рё РѕС„РёС†РёР°Р»СЊРЅС‹Р№ API РјР°СЂРєРµС‚РїР»РµР№СЃРѕРІ.</p>
+          <p class="hero__lead">Настраиваю сценарии для продавцов на Ozon, Wildberries и Avito: цены, заказы, сообщения, отзывы, отчёты. Результат приходит в Telegram или Google Sheets — без ручной проверки кабинета.</p>
+          <div class="platforms">
+            <span class="platform-tag"><b>Ozon</b> Seller API</span>
+            <span class="platform-tag"><b>Wildberries</b> Seller API</span>
+            <span class="platform-tag"><b>Avito</b> Business API</span>
+            <span class="platform-tag"><b>+</b> Telegram / Google Sheets</span>
+          </div>
           <div class="hero__actions">
-            <a class="btn btn--primary" href="https://t.me/SashaShyman">РќР°РїРёСЃР°С‚СЊ РІ Telegram</a>
-            <a class="btn btn--ghost" href="#solutions">РџРѕСЃРјРѕС‚СЂРµС‚СЊ СЃС†РµРЅР°СЂРёРё</a>
+            <a class="btn btn--primary" href="https://t.me/SashaShyman">Написать в Telegram</a>
+            <a class="btn btn--ghost" href="#solutions">Посмотреть сценарии</a>
           </div>
           <ul class="hero__facts">
-            <li><span class="hero__fact-label">С„РѕСЂРјР°С‚</span><span class="hero__fact-value">n8n + API Ozon/WB</span></li>
-            <li><span class="hero__fact-label">СЂРµР·СѓР»СЊС‚Р°С‚</span><span class="hero__fact-value">СЃС†РµРЅР°СЂРёР№ РїРѕРґ РІР°С€ РєР°Р±РёРЅРµС‚</span></li>
-            <li><span class="hero__fact-label">СЃС‚Р°СЂС‚</span><span class="hero__fact-value">РѕС‚ 15 000 в‚Ѕ</span></li>
+            <li><span class="hero__fact-label">формат</span><span class="hero__fact-value">n8n + официальный API</span></li>
+            <li><span class="hero__fact-label">результат</span><span class="hero__fact-value">сценарий под ваш кабинет</span></li>
+            <li><span class="hero__fact-label">старт</span><span class="hero__fact-value">от 15 000 ₽</span></li>
           </ul>
         </div>
         <div class="hero__aside">
           <div class="terminal">
             <div class="terminal__bar">
               <span class="terminal__dot"></span><span class="terminal__dot"></span><span class="terminal__dot"></span>
-              <span class="terminal__title">demo-workflow.sh</span>
+              <span class="terminal__title">seller-kit.sh</span>
             </div>
             <div class="terminal__body">
 <pre><span class="t-prompt">$</span> n8n run seller-kit --demo
 
-<span class="t-ok">вњ“</span> С†РµРЅС‹      5 SKU РїСЂРѕРІРµСЂРµРЅРѕ, 3 Р°Р»РµСЂС‚Р°
-<span class="t-ok">вњ“</span> Р·Р°РєР°Р·С‹    2 Р·Р°РєР°Р·Р° Р¶РґСѓС‚ СЃР±РѕСЂРєСѓ
-<span class="t-ok">вњ“</span> РѕС‚Р·С‹РІС‹    3 С‡РµСЂРЅРѕРІРёРєР° РѕС‚РІРµС‚Р° РіРѕС‚РѕРІРѕ
-<span class="t-ok">вњ“</span> С„РёРЅР°РЅСЃС‹   СЃРІРѕРґРєР° Р·Р° РїРµСЂРёРѕРґ: Рє РІС‹РїР»Р°С‚Рµ 4 818 в‚Ѕ
+<span class="t-ok">✓</span> цены      5 SKU проверено, 3 алерта
+<span class="t-ok">✓</span> заказы    2 заказа ждут сборку
+<span class="t-ok">✓</span> отзывы    3 черновика ответа готово
+<span class="t-ok">✓</span> финансы   сводка за период: к выплате 4 818 ₽
 
-<span class="t-dim"># РґРµРјРѕ РЅР° С‚РµСЃС‚РѕРІС‹С… РґР°РЅРЅС‹С…
-# Р±РѕРµРІРѕР№ СЂРµР¶РёРј вЂ” РїРѕСЃР»Рµ РїРѕРґРєР»СЋС‡РµРЅРёСЏ API-РєР»СЋС‡Р°</span></pre>
+<span class="t-dim"># демо на тестовых данных
+# боевой режим — после подключения API-ключа</span></pre>
             </div>
           </div>
           <div class="demo-note">
-            <strong>Р§РµСЃС‚РЅРѕ:</strong>
-            <span>РќРёР¶Рµ вЂ” РґРµРјРѕ-СЃС†РµРЅР°СЂРёРё РЅР° С‚РµСЃС‚РѕРІС‹С… РґР°РЅРЅС‹С…. Р РµР°Р»СЊРЅС‹Рµ С†РёС„СЂС‹ РїРѕСЏРІР»СЏСЋС‚СЃСЏ РїРѕСЃР»Рµ РїРѕРґРєР»СЋС‡РµРЅРёСЏ Рє РІР°С€РµРјСѓ РєР°Р±РёРЅРµС‚Сѓ Ozon/WB. Р¤РµР№РєРѕРІС‹С… РєРµР№СЃРѕРІ Рё В«СЃСЌРєРѕРЅРѕРјРёР»Рё РєР»РёРµРЅС‚Сѓ РјРёР»Р»РёРѕРЅВ» Р·РґРµСЃСЊ РЅРµС‚.</span>
+            <strong>Честно:</strong>
+            <span>Демо-сценарии показаны на тестовых данных. Реальные цифры появляются после подключения к вашему кабинету. Без выдуманных кейсов и обещаний «сэкономили миллион».</span>
           </div>
         </div>
       </div>
@@ -174,29 +191,29 @@
 
     <section class="section" id="pains">
       <div class="container">
-        <p class="eyebrow"><span class="eyebrow__line"></span>С‡С‚Рѕ РѕР±С‹С‡РЅРѕ Р±РѕР»РёС‚</p>
-        <h2>Р СѓС‚РёРЅР°, РєРѕС‚РѕСЂР°СЏ СЃСЉРµРґР°РµС‚ РІСЂРµРјСЏ</h2>
-        <p class="lead">Р‘РѕР»СЊС€СѓСЋ С‡Р°СЃС‚СЊ СЌС‚РѕРіРѕ РЅРµ РЅСѓР¶РЅРѕ РґРµР»Р°С‚СЊ СЂСѓРєР°РјРё РєР°Р¶РґС‹Р№ РґРµРЅСЊ. Р­С‚Рѕ Р·Р°РґР°С‡Рё РґР»СЏ СЃС†РµРЅР°СЂРёСЏ.</p>
+        <p class="eyebrow"><span class="eyebrow__line"></span>что обычно забирает время</p>
+        <h2>Рутина продавца, которую можно отдать сценарию</h2>
+        <p class="lead">Проверки руками работают, пока товаров и заказов мало. Потом это превращается в ежедневную ручную работу.</p>
         <div class="pain-grid">
           <article class="pain">
-            <span class="pain__tag">01 / С†РµРЅС‹</span>
-            <h3>РљРѕРЅРєСѓСЂРµРЅС‚С‹ РјРµРЅСЏСЋС‚ С†РµРЅСѓ, Р° РІС‹ СѓР·РЅР°С‘С‚Рµ РїРѕСЃР»РµРґРЅРёРј</h3>
-            <p>РџСЂРѕРІРµСЂСЏС‚СЊ РІСЂСѓС‡РЅСѓСЋ вЂ” РґРѕР»РіРѕ. РџСЂРѕС‰Рµ РїРѕР»СѓС‡Р°С‚СЊ СѓРІРµРґРѕРјР»РµРЅРёРµ, РєРѕРіРґР° РєРѕРЅРєСѓСЂРµРЅС‚ СѓС€С‘Р» РЅРёР¶Рµ РІР°С€РµРіРѕ РїРѕСЂРѕРіР°.</p>
+            <span class="pain__tag">цены / остатки</span>
+            <h3>Цены и остатки надо проверять вручную</h3>
+            <p>Конкурент снизил цену или товар закончился — об этом лучше узнавать сразу, а не после просадки продаж.</p>
           </article>
           <article class="pain">
-            <span class="pain__tag">02 / Р·Р°РєР°Р·С‹</span>
-            <h3>РќРѕРІС‹Р№ Р·Р°РєР°Р· СѓРІРёРґРµР»Рё РЅРµ СЃСЂР°Р·Сѓ</h3>
-            <p>РЈРІРµРґРѕРјР»РµРЅРёРµ Рѕ Р·Р°РєР°Р·Рµ В«Рє СЃР±РѕСЂРєРµВ» РІ Telegram РёР»Рё РїРѕС‡С‚Сѓ СЌРєРѕРЅРѕРјРёС‚ РІСЂРµРјСЏ РЅР° СЂСѓС‡РЅСѓСЋ РїСЂРѕРІРµСЂРєСѓ РєР°Р±РёРЅРµС‚Р°.</p>
+            <span class="pain__tag">заказы / сообщения</span>
+            <h3>Заказы и сообщения теряются в потоке</h3>
+            <p>Новый заказ на Ozon/WB или сообщение на Avito проще получить уведомлением, чем ловить в кабинете.</p>
           </article>
           <article class="pain">
-            <span class="pain__tag">03 / РѕС‚Р·С‹РІС‹</span>
-            <h3>РћС‚Р·С‹РІС‹ РєРѕРїСЏС‚СЃСЏ, РѕС‚РІРµС‡Р°С‚СЊ РЅРµРєРѕРіРґР°</h3>
-            <p>РЎС†РµРЅР°СЂРёР№ СЃРѕР±РёСЂР°РµС‚ РЅРѕРІС‹Рµ РѕС‚Р·С‹РІС‹ Рё РіРѕС‚РѕРІРёС‚ С‡РµСЂРЅРѕРІРёРє РѕС‚РІРµС‚Р°. Р’Р°Рј РѕСЃС‚Р°С‘С‚СЃСЏ РїСЂРѕРІРµСЂРёС‚СЊ Рё РѕС‚РїСЂР°РІРёС‚СЊ.</p>
+            <span class="pain__tag">отзывы / вопросы</span>
+            <h3>Отзывы копятся, отвечать некогда</h3>
+            <p>Сценарий собирает новые отзывы и готовит черновик ответа. Вам остаётся проверить и отправить.</p>
           </article>
           <article class="pain">
-            <span class="pain__tag">04 / РѕС‚С‡С‘С‚</span>
-            <h3>Р¤РёРЅРѕС‚С‡С‘С‚ СЃРѕР±РёСЂР°РµС‚СЃСЏ СЂСѓРєР°РјРё</h3>
-            <p>Р’С‹СЂСѓС‡РєР°, РєРѕРјРёСЃСЃРёСЏ, Р»РѕРіРёСЃС‚РёРєР°, РІРѕР·РІСЂР°С‚С‹ Рё Рє РІС‹РїР»Р°С‚Рµ вЂ” РІ РѕРґРЅРѕР№ СЃРІРѕРґРєРµ РїРѕ СЂР°СЃРїРёСЃР°РЅРёСЋ, Р±РµР· РєРѕРїРёРїР°СЃС‚Р° РёР· РєР°Р±РёРЅРµС‚Р°.</p>
+            <span class="pain__tag">отчёт</span>
+            <h3>Отчёт собирается руками</h3>
+            <p>Выручка, комиссия, логистика, возвраты и к выплате — в одной сводке по расписанию, без копипаста.</p>
           </article>
         </div>
       </div>
@@ -204,83 +221,103 @@
 
     <section class="section section--soft" id="solutions">
       <div class="container">
-        <p class="eyebrow"><span class="eyebrow__line"></span>РґРµРјРѕ-СЃС†РµРЅР°СЂРёРё</p>
-        <h2>Р§С‚Рѕ СЏ РЅР°СЃС‚СЂР°РёРІР°СЋ</h2>
-        <p class="lead">4 Р±Р°Р·РѕРІС‹С… СЃС†РµРЅР°СЂРёСЏ, РєРѕС‚РѕСЂС‹Рµ РјРѕР¶РЅРѕ СЃРѕР±СЂР°С‚СЊ РїРѕРґ РІР°С€ РєР°Р±РёРЅРµС‚. РќРёР¶Рµ вЂ” РґРµРјРѕ-Р»РѕРіРёРєР° РЅР° С‚РµСЃС‚РѕРІС‹С… РґР°РЅРЅС‹С… (СЂРµР°Р»СЊРЅС‹Р№ Р·Р°РїСѓСЃРє вЂ” РїРѕСЃР»Рµ РїРѕРґРєР»СЋС‡РµРЅРёСЏ API).</p>
+        <p class="eyebrow"><span class="eyebrow__line"></span>сценарии</p>
+        <h2>Что можно настроить</h2>
+        <p class="lead">Ниже базовые сценарии. Их можно собрать под одну площадку или связать несколько (например, Ozon + WB + отчёт в Google Sheets).</p>
 
         <div class="flow-grid">
           <article class="flow">
             <div class="flow__head">
-              <div><div class="flow__num">СЃС†РµРЅР°СЂРёР№ 01</div><h3>РњРѕРЅРёС‚РѕСЂРёРЅРі С†РµРЅ</h3></div>
-              <span class="flow__badge">РґРµРјРѕ РіРѕС‚РѕРІРѕ</span>
+              <div><div class="flow__num">Ozon / WB</div><h3>Мониторинг цен и остатков</h3></div>
+              <span class="flow__badge">демо готово</span>
             </div>
-            <p>РџСЂРѕРІРµСЂРєР° С†РµРЅ РїРѕ СЃРїРёСЃРєСѓ С‚РѕРІР°СЂРѕРІ Рё СѓРІРµРґРѕРјР»РµРЅРёРµ, РµСЃР»Рё РєРѕРЅРєСѓСЂРµРЅС‚ РЅРёР¶Рµ.</p>
-            <div class="flow__route"><span>Schedule</span> в†’ С†РµРЅС‹/С‚РѕРІР°СЂС‹ в†’ <span>IF</span> РєРѕРЅРєСѓСЂРµРЅС‚ РґРµС€РµРІР»Рµ в†’ СѓРІРµРґРѕРјР»РµРЅРёРµ</div>
-            <div class="flow__result"><strong>РїСЂРёРјРµСЂ СЂРµР·СѓР»СЊС‚Р°С‚Р°</strong>3 С‚РѕРІР°СЂР° СЃ РѕС‚РєР»РѕРЅРµРЅРёРµРј. РЎРѕРѕР±С‰РµРЅРёРµ: С‚РѕРІР°СЂ, С†РµРЅР° РєРѕРЅРєСѓСЂРµРЅС‚Р°, РІР°С€Р° С†РµРЅР°, СЂР°Р·РЅРёС†Р°.</div>
+            <p>Проверка цен и остатков по списку товаров. Уведомление, если конкурент ниже или товар заканчивается.</p>
+            <div class="flow__route"><span>Schedule</span> → товары/цены → <span>IF</span> отклонение → Telegram / таблица</div>
+            <div class="flow__result"><strong>пример результата (демо Ozon)</strong>5 SKU проверено, 3 товара с отклонением: товар, цена конкурента, ваша цена, разница.</div>
           </article>
 
           <article class="flow">
             <div class="flow__head">
-              <div><div class="flow__num">СЃС†РµРЅР°СЂРёР№ 02</div><h3>РќРѕРІС‹Рµ Р·Р°РєР°Р·С‹</h3></div>
-              <span class="flow__badge">РґРµРјРѕ РіРѕС‚РѕРІРѕ</span>
+              <div><div class="flow__num">Ozon / WB</div><h3>Заказы и статусы</h3></div>
+              <span class="flow__badge">демо готово</span>
             </div>
-            <p>РЎР±РѕСЂ РЅРѕРІС‹С… Р·Р°РєР°Р·РѕРІ Рё СѓРІРµРґРѕРјР»РµРЅРёРµ С‚РѕР»СЊРєРѕ РїРѕ С‚РµРј, РєРѕС‚РѕСЂС‹Рµ Р¶РґСѓС‚ СЃР±РѕСЂРєСѓ.</p>
-            <div class="flow__route"><span>Schedule</span> в†’ Р·Р°РєР°Р·С‹ в†’ <span>IF</span> Р¶РґС‘С‚ СЃР±РѕСЂРєСѓ в†’ СѓРІРµРґРѕРјР»РµРЅРёРµ РІ Telegram/С‚Р°Р±Р»РёС†Сѓ</div>
-            <div class="flow__result"><strong>РїСЂРёРјРµСЂ СЂРµР·СѓР»СЊС‚Р°С‚Р°</strong>2 Р·Р°РєР°Р·Р° Рє СЃР±РѕСЂРєРµ: РЅРѕРјРµСЂ, С‚РѕРІР°СЂ, СЃСѓРјРјР°, РіРѕСЂРѕРґ.</div>
+            <p>Сбор новых заказов и уведомление только по тем, которые ждут сборку или изменили статус.</p>
+            <div class="flow__route"><span>Schedule / Trigger</span> → заказы → <span>IF</span> ждёт сборку → уведомление</div>
+            <div class="flow__result"><strong>пример результата (демо Ozon)</strong>2 заказа к сборке: номер, товар, сумма, город.</div>
           </article>
 
           <article class="flow">
             <div class="flow__head">
-              <div><div class="flow__num">СЃС†РµРЅР°СЂРёР№ 03</div><h3>РћС‚Р·С‹РІС‹ Рё С‡РµСЂРЅРѕРІРёРєРё РѕС‚РІРµС‚РѕРІ</h3></div>
-              <span class="flow__badge">РґРµРјРѕ РіРѕС‚РѕРІРѕ</span>
+              <div><div class="flow__num">Ozon / WB / Avito</div><h3>Отзывы, вопросы, сообщения</h3></div>
+              <span class="flow__badge">демо готово</span>
             </div>
-            <p>РЎР±РѕСЂ РЅРѕРІС‹С… РѕС‚Р·С‹РІРѕРІ Рё РїРѕРґРіРѕС‚РѕРІРєР° С‡РµСЂРЅРѕРІРёРєР° РѕС‚РІРµС‚Р°. РќРµРіР°С‚РёРІРЅС‹Рµ РїРѕРјРµС‡Р°СЋС‚СЃСЏ РґР»СЏ СЂСѓС‡РЅРѕР№ РїСЂРѕРІРµСЂРєРё.</p>
-            <div class="flow__route"><span>Schedule</span> в†’ РѕС‚Р·С‹РІС‹ в†’ <span>С€Р°Р±Р»РѕРЅ / AI</span> в†’ С‡РµСЂРЅРѕРІРёРє РѕС‚РІРµС‚Р° + РјРµС‚РєР°</div>
-            <div class="flow__result"><strong>РїСЂРёРјРµСЂ СЂРµР·СѓР»СЊС‚Р°С‚Р°</strong>3 РѕС‚Р·С‹РІР° РѕР±СЂР°Р±РѕС‚Р°РЅРѕ: Р±Р»Р°РіРѕРґР°СЂРЅРѕСЃС‚СЊ РЅР° 4вЂ“5в…, Р°РєРєСѓСЂР°С‚РЅС‹Р№ РѕС‚РІРµС‚ РЅР° 2в… + В«РЅСѓР¶РЅР° СЂСѓС‡РЅР°СЏ РїСЂРѕРІРµСЂРєР°В».</div>
+            <p>Сбор новых отзывов/вопросов и подготовка черновика ответа. Негативные и спорные помечаются для ручной проверки.</p>
+            <div class="flow__route"><span>Schedule</span> → отзывы/сообщения → <span>шаблон / AI</span> → черновик + метка</div>
+            <div class="flow__result"><strong>пример результата (демо Ozon)</strong>3 отзыва обработано: благодарность на 4–5★, аккуратный ответ на 2★ + «нужна ручная проверка».</div>
           </article>
 
           <article class="flow">
             <div class="flow__head">
-              <div><div class="flow__num">СЃС†РµРЅР°СЂРёР№ 04</div><h3>Р¤РёРЅРѕС‚С‡С‘С‚ Р·Р° РїРµСЂРёРѕРґ</h3></div>
-              <span class="flow__badge">РґРµРјРѕ РіРѕС‚РѕРІРѕ</span>
+              <div><div class="flow__num">Ozon / WB</div><h3>Финотчёт за период</h3></div>
+              <span class="flow__badge">демо готово</span>
             </div>
-            <p>РЎРІРѕРґРєР° РїРѕ РѕРїРµСЂР°С†РёСЏРј: РїСЂРѕРґР°Р¶Рё, РІРѕР·РІСЂР°С‚С‹, РєРѕРјРёСЃСЃРёСЏ, Р»РѕРіРёСЃС‚РёРєР°, РёС‚РѕРі Рє РІС‹РїР»Р°С‚Рµ.</p>
-            <div class="flow__route"><span>Schedule</span> в†’ РѕРїРµСЂР°С†РёРё Ozon в†’ <span>СЃРІРѕРґРєР°</span> в†’ Google Sheets / Telegram</div>
-            <div class="flow__result"><strong>РїСЂРёРјРµСЂ СЂРµР·СѓР»СЊС‚Р°С‚Р°</strong>РџРµСЂРёРѕРґ 7 РґРЅРµР№: 3 РїСЂРѕРґР°Р¶Рё, 1 РІРѕР·РІСЂР°С‚, РІС‹СЂСѓС‡РєР° 6 380 в‚Ѕ, Рє РІС‹РїР»Р°С‚Рµ 4 818 в‚Ѕ.</div>
+            <p>Сводка по операциям: продажи, возвраты, комиссия, логистика, итог к выплате.</p>
+            <div class="flow__route"><span>Schedule</span> → операции → <span>сводка</span> → Google Sheets / Telegram</div>
+            <div class="flow__result"><strong>пример результата (демо Ozon)</strong>Период 7 дней: 3 продажи, 1 возврат, выручка 6 380 ₽, к выплате 4 818 ₽.</div>
+          </article>
+
+          <article class="flow">
+            <div class="flow__head">
+              <div><div class="flow__num">Avito</div><h3>Сообщения и заявки</h3></div>
+              <span class="flow__badge flow__badge--plan">под задачу</span>
+            </div>
+            <p>Уведомление о новых сообщениях/заказах, черновик ответа, фиксация обращения в таблицу.</p>
+            <div class="flow__route"><span>Trigger</span> → сообщение Avito → <span>черновик / уведомление</span> → Telegram / Sheets</div>
+            <div class="flow__result"><strong>что получаете</strong>Быстрый ответ на входящее обращение и понятный лог, кто писал и что нужно сделать.</div>
+          </article>
+
+          <article class="flow">
+            <div class="flow__head">
+              <div><div class="flow__num">Авто + Avito</div><h3>Парсер цен конкурентов</h3></div>
+              <span class="flow__badge flow__badge--plan">под задачу</span>
+            </div>
+            <p>Сбор цен конкурентов по списку ссылок/товаров и отчёт об отклонениях. Для тех, кто продаёт авто/запчасти или следит за рынком вручную.</p>
+            <div class="flow__route"><span>Schedule</span> → источники/таблица → <span>сравнение</span> → отчёт об отклонениях</div>
+            <div class="flow__result"><strong>что получаете</strong>Таблица/уведомление: где цена ушла вниз/вверх и на сколько.</div>
           </article>
         </div>
 
         <div class="panel">
-          <p><strong>РўРµС…РЅРёС‡РµСЃРєР°СЏ Р±Р°Р·Р°.</strong> n8n + РѕС„РёС†РёР°Р»СЊРЅС‹Р№ API Ozon/WB. Р”Р»СЏ Р±РѕРµРІРѕРіРѕ СЂРµР¶РёРјР° РЅСѓР¶РЅС‹ Client ID Рё API-РєР»СЋС‡ РёР· РєР°Р±РёРЅРµС‚Р° РїСЂРѕРґР°РІС†Р°. РљР»СЋС‡Рё РїРµСЂРµРґР°СЋС‚СЃСЏ РІР°РјРё, РёСЃРїРѕР»СЊР·СѓСЋС‚СЃСЏ С‚РѕР»СЊРєРѕ РґР»СЏ РїРѕРґРєР»СЋС‡РµРЅРёСЏ СЃС†РµРЅР°СЂРёСЏ.</p>
-          <p><strong>Р§С‚Рѕ РјРѕР¶РЅРѕ РґРѕР±Р°РІРёС‚СЊ.</strong> Р’С‹РіСЂСѓР·РєСѓ РІ Google Sheets, СѓРІРµРґРѕРјР»РµРЅРёСЏ РІ Telegram, РєРѕРЅС‚СЂРѕР»СЊ РѕСЃС‚Р°С‚РєРѕРІ, РѕС‚С‡С‘С‚ РїРѕ РІРѕР·РІСЂР°С‚Р°Рј, СЃРІСЏР·РєСѓ СЃ РЅРµСЃРєРѕР»СЊРєРёРјРё РєР°Р±РёРЅРµС‚Р°РјРё.</p>
+          <p><strong>Техническая база.</strong> n8n + официальный API площадок. Использую готовые open-source ноды hubris-pro (MIT) для Ozon / Wildberries / Avito / VK / MAX — это ускоряет подключение и не привязывает к самописному «чёрному ящику».</p>
+          <p><strong>Что нужно от вас.</strong> Доступ к API (Client ID / API-ключ) и понимание, куда слать результат: Telegram, Google Sheets или почта. Ключи передаёте вы, используются только для подключения сценария.</p>
         </div>
       </div>
     </section>
 
     <section class="section" id="process">
       <div class="container">
-        <p class="eyebrow"><span class="eyebrow__line"></span>РїСЂРѕС†РµСЃСЃ</p>
-        <h2>РљР°Рє СЌС‚Рѕ РїСЂРѕС…РѕРґРёС‚</h2>
+        <p class="eyebrow"><span class="eyebrow__line"></span>процесс</p>
+        <h2>Как это проходит</h2>
         <div class="steps">
           <div class="step">
             <span class="step__n">01</span>
-            <h3>РљРѕСЂРѕС‚РєРёР№ СЃРѕР·РІРѕРЅ</h3>
-            <p>15 РјРёРЅСѓС‚: С‡С‚Рѕ Р±РѕР»РёС‚, РєР°РєРѕР№ РєР°Р±РёРЅРµС‚, РєСѓРґР° СЃР»Р°С‚СЊ СЂРµР·СѓР»СЊС‚Р°С‚ (Telegram, С‚Р°Р±Р»РёС†Р°, РїРѕС‡С‚Р°).</p>
+            <h3>Короткий созвон</h3>
+            <p>15 минут: площадка, задача, куда слать результат (Telegram, таблица, почта).</p>
           </div>
           <div class="step">
             <span class="step__n">02</span>
-            <h3>РџРѕРґРєР»СЋС‡РµРЅРёРµ</h3>
-            <p>Р’С‹ РґР°С‘С‚Рµ API-РєР»СЋС‡. РЇ СЃРѕР±РёСЂР°СЋ СЃС†РµРЅР°СЂРёР№ РїРѕРґ РІР°С€Сѓ Р·Р°РґР°С‡Сѓ.</p>
+            <h3>Подключение</h3>
+            <p>Вы даёте API-ключ. Я собираю сценарий под вашу задачу.</p>
           </div>
           <div class="step">
             <span class="step__n">03</span>
-            <h3>РўРµСЃС‚</h3>
-            <p>РџСЂРѕРІРµСЂСЏРµРј РЅР° СЂРµР°Р»СЊРЅС‹С… РґР°РЅРЅС‹С…, СЃРјРѕС‚СЂРёРј, С‡С‚Рѕ СѓРІРµРґРѕРјР»РµРЅРёСЏ Рё РѕС‚С‡С‘С‚ РїСЂРёС…РѕРґСЏС‚ РїСЂР°РІРёР»СЊРЅРѕ.</p>
+            <h3>Тест</h3>
+            <p>Проверяем на реальных данных: уведомления, отчёт, фильтры.</p>
           </div>
           <div class="step">
             <span class="step__n">04</span>
-            <h3>РџРµСЂРµРґР°С‡Р°</h3>
-            <p>РџРµСЂРµРґР°СЋ СЃС†РµРЅР°СЂРёР№, РєРѕСЂРѕС‚РєСѓСЋ РёРЅСЃС‚СЂСѓРєС†РёСЋ Рё РѕСЃС‚Р°СЋСЃСЊ РЅР° СЃРІСЏР·СЊ РїРѕ РґРѕСЂР°Р±РѕС‚РєР°Рј.</p>
+            <h3>Передача</h3>
+            <p>Передаю сценарий, короткую инструкцию и остаюсь на связь по доработкам.</p>
           </div>
         </div>
       </div>
@@ -288,25 +325,25 @@
 
     <section class="section section--soft" id="price">
       <div class="container">
-        <p class="eyebrow"><span class="eyebrow__line"></span>СЃС‚РѕРёРјРѕСЃС‚СЊ</p>
-        <h2>РџСЂРѕР·СЂР°С‡РЅРѕ</h2>
+        <p class="eyebrow"><span class="eyebrow__line"></span>стоимость</p>
+        <h2>Прозрачно</h2>
         <div class="price-box">
           <div>
-            <h3>РќР°СЃС‚СЂРѕР№РєР° СЃС†РµРЅР°СЂРёСЏ</h3>
-            <div class="price-tag">РѕС‚ 15 000 в‚Ѕ <small>/ СЃС†РµРЅР°СЂРёР№</small></div>
-            <p>РўРѕС‡РЅР°СЏ С†РµРЅР° Р·Р°РІРёСЃРёС‚ РѕС‚ Р·Р°РґР°С‡Рё: РѕРґРёРЅ СЃС†РµРЅР°СЂРёР№ СЃ СѓРІРµРґРѕРјР»РµРЅРёРµРј РёР»Рё СЃРІСЏР·РєР° РёР· РЅРµСЃРєРѕР»СЊРєРёС… (РЅР°РїСЂРёРјРµСЂ, Р·Р°РєР°Р·С‹ + РѕСЃС‚Р°С‚РєРё + РѕС‚С‡С‘С‚ РІ Google Sheets).</p>
-            <p class="price-note">РџСЂРµРґРѕРїР»Р°С‚Р° 50%. РћСЃС‚Р°Р»СЊРЅРѕРµ вЂ” РїРѕСЃР»Рµ С‚РµСЃС‚Р° Рё РїРµСЂРµРґР°С‡Рё.</p>
+            <h3>Настройка сценария</h3>
+            <div class="price-tag">от 15 000 ₽ <small>/ сценарий</small></div>
+            <p>Точная цена зависит от задачи: один сценарий с уведомлением или связка (например, заказы + отзывы + отчёт в Google Sheets).</p>
+            <p class="price-note">Предоплата 50%. Остальное — после теста и передачи.</p>
           </div>
           <div>
-            <h3>Р§С‚Рѕ РІС…РѕРґРёС‚</h3>
+            <h3>Что входит</h3>
             <ul>
-              <li>СЃРѕР·РІРѕРЅ Рё СѓС‚РѕС‡РЅРµРЅРёРµ Р·Р°РґР°С‡Рё</li>
-              <li>РЅР°СЃС‚СЂРѕР№РєР° СЃС†РµРЅР°СЂРёСЏ РІ n8n</li>
-              <li>РїРѕРґРєР»СЋС‡РµРЅРёРµ Рє API Ozon/WB</li>
-              <li>С‚РµСЃС‚ РЅР° РІР°С€РёС… РґР°РЅРЅС‹С…</li>
-              <li>РєРѕСЂРѕС‚РєР°СЏ РёРЅСЃС‚СЂСѓРєС†РёСЏ</li>
+              <li>созвон и уточнение задачи</li>
+              <li>настройка сценария в n8n</li>
+              <li>подключение к API Ozon / WB / Avito</li>
+              <li>тест на ваших данных</li>
+              <li>короткая инструкция</li>
             </ul>
-            <p class="price-note">РЎРѕРїСЂРѕРІРѕР¶РґРµРЅРёРµ Рё РґРѕСЂР°Р±РѕС‚РєРё вЂ” РїРѕ РґРѕРіРѕРІРѕСЂС‘РЅРЅРѕСЃС‚Рё (РѕР±С‹С‡РЅРѕ 3вЂ“5 С‚С‹СЃ. в‚Ѕ/РјРµСЃ).</p>
+            <p class="price-note">Сопровождение и доработки — по договорённости (обычно 3–5 тыс. ₽/мес).</p>
           </div>
         </div>
       </div>
@@ -314,23 +351,23 @@
 
     <section class="section" id="contact">
       <div class="container">
-        <p class="eyebrow"><span class="eyebrow__line"></span>РєРѕРЅС‚Р°РєС‚</p>
-        <h2>РћР±СЃСѓРґРёРј Р·Р°РґР°С‡Сѓ</h2>
-        <p class="lead">РќР°РїРёС€РёС‚Рµ, РєР°РєРѕР№ РєР°Р±РёРЅРµС‚ (Ozon/WB), С‡С‚Рѕ С…РѕС‚РёС‚Рµ Р°РІС‚РѕРјР°С‚РёР·РёСЂРѕРІР°С‚СЊ Рё РєСѓРґР° РїСЂРёСЃС‹Р»Р°С‚СЊ СЂРµР·СѓР»СЊС‚Р°С‚. РћС‚РІРµС‡Сѓ С‡РµСЃС‚РЅРѕ вЂ” РїРѕРґРѕР№РґС‘С‚ Р»Рё СЃС†РµРЅР°СЂРёР№ РїРѕРґ РІР°С€Сѓ Р·Р°РґР°С‡Сѓ.</p>
+        <p class="eyebrow"><span class="eyebrow__line"></span>контакт</p>
+        <h2>Обсудим задачу</h2>
+        <p class="lead">Напишите, какая площадка (Ozon, WB, Avito), что хотите автоматизировать и куда присылать результат. Отвечу честно — подойдёт ли сценарий под вашу задачу.</p>
         <div class="cta-row">
-          <a class="btn btn--primary" href="https://t.me/SashaShyman">РќР°РїРёСЃР°С‚СЊ РІ Telegram</a>
-          <a class="btn-ghost" href="https://sunnys8.github.io/Portfolio/">РџРѕСЂС‚С„РѕР»РёРѕ Рё РєРµР№СЃС‹</a>
+          <a class="btn btn--primary" href="https://t.me/SashaShyman">Написать в Telegram</a>
+          <a class="btn-ghost" href="https://sunnys8.github.io/Portfolio/">Портфолио и кейсы</a>
           <a class="btn-ghost" href="https://github.com/SunnyS8">GitHub</a>
         </div>
-        <p class="mini">РђР»РµРєСЃР°РЅРґСЂР° РЎР°СЂС‹С‡РµРІР° В· Р°РЅР°Р»РёС‚РёРєР° Рё Р°РІС‚РѕРјР°С‚РёР·Р°С†РёСЏ В· РЎС‚Р°РІСЂРѕРїРѕР»СЊ, СѓРґР°Р»С‘РЅРЅРѕ</p>
+        <p class="mini">Александра Сарычева · аналитика и автоматизация · Ставрополь, удалённо</p>
       </div>
     </section>
   </main>
 
   <footer class="site-footer">
     <div class="container footer__inner">
-      <span>В© 2026 РђР»РµРєСЃР°РЅРґСЂР° РЎР°СЂС‹С‡РµРІР°</span>
-      <span class="footer__note">Р»РµРЅРґРёРЅРі РґР»СЏ СЃРµР»Р»РµСЂРѕРІ В· РґРµРјРѕ-СЃС†РµРЅР°СЂРёРё РЅР° С‚РµСЃС‚РѕРІС‹С… РґР°РЅРЅС‹С…</span>
+      <span>© 2026 Александра Сарычева</span>
+      <span class="footer__note">лендинг для селлеров · демо-сценарии на тестовых данных</span>
     </div>
   </footer>
 
