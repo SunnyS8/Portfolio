@@ -127,7 +127,7 @@
         <span class="brand__dot"></span>
         <span>александра.dev</span>
       </a>
-      <button class="nav__toggle" aria-label="Открыть меню" aria-expanded="false">≡</button>
+      <button class="nav__toggle" aria-label="Открыть меню" aria-expanded="false">в‰Ў</button>
       <nav class="nav__links" aria-label="Навигация">
         <a href="#pains">Задачи</a>
         <a href="#solutions">Сценарии</a>
@@ -160,7 +160,7 @@
           <ul class="hero__facts">
             <li><span class="hero__fact-label">формат</span><span class="hero__fact-value">n8n + официальный API</span></li>
             <li><span class="hero__fact-label">результат</span><span class="hero__fact-value">сценарий под ваш кабинет</span></li>
-            <li><span class="hero__fact-label">старт</span><span class="hero__fact-value">от 15 000 ₽</span></li>
+            <li><span class="hero__fact-label">старт</span><span class="hero__fact-value">от 15 000 в‚Ѕ</span></li>
           </ul>
         </div>
         <div class="hero__aside">
@@ -172,10 +172,10 @@
             <div class="terminal__body">
 <pre><span class="t-prompt">$</span> n8n run seller-kit --demo
 
-<span class="t-ok">✓</span> цены      5 SKU проверено, 3 алерта
-<span class="t-ok">✓</span> заказы    2 заказа ждут сборку
-<span class="t-ok">✓</span> отзывы    3 черновика ответа готово
-<span class="t-ok">✓</span> финансы   сводка за период: к выплате 4 818 ₽
+<span class="t-ok">вњ“</span> цены      5 SKU проверено, 3 алерта
+<span class="t-ok">вњ“</span> заказы    2 заказа ждут сборку
+<span class="t-ok">вњ“</span> отзывы    3 черновика ответа готово
+<span class="t-ok">вњ“</span> финансы   сводка за период: к выплате 4 818 в‚Ѕ
 
 <span class="t-dim"># демо на тестовых данных
 # боевой режим — после подключения API-ключа</span></pre>
@@ -232,7 +232,7 @@
               <span class="flow__badge">демо готово</span>
             </div>
             <p>Проверка цен и остатков по списку товаров. Уведомление, если конкурент ниже или товар заканчивается.</p>
-            <div class="flow__route"><span>Schedule</span> → товары/цены → <span>IF</span> отклонение → Telegram / таблица</div>
+            <div class="flow__route"><span>Schedule</span> в†’ товары/цены в†’ <span>IF</span> отклонение в†’ Telegram / таблица</div>
             <div class="flow__result"><strong>пример результата (демо Ozon)</strong>5 SKU проверено, 3 товара с отклонением: товар, цена конкурента, ваша цена, разница.</div>
           </article>
 
@@ -242,7 +242,7 @@
               <span class="flow__badge">демо готово</span>
             </div>
             <p>Сбор новых заказов и уведомление только по тем, которые ждут сборку или изменили статус.</p>
-            <div class="flow__route"><span>Schedule / Trigger</span> → заказы → <span>IF</span> ждёт сборку → уведомление</div>
+            <div class="flow__route"><span>Schedule / Trigger</span> в†’ заказы в†’ <span>IF</span> ждёт сборку в†’ уведомление</div>
             <div class="flow__result"><strong>пример результата (демо Ozon)</strong>2 заказа к сборке: номер, товар, сумма, город.</div>
           </article>
 
@@ -252,8 +252,8 @@
               <span class="flow__badge">демо готово</span>
             </div>
             <p>Сбор новых отзывов/вопросов и подготовка черновика ответа. Негативные и спорные помечаются для ручной проверки.</p>
-            <div class="flow__route"><span>Schedule</span> → отзывы/сообщения → <span>шаблон / AI</span> → черновик + метка</div>
-            <div class="flow__result"><strong>пример результата (демо Ozon)</strong>3 отзыва обработано: благодарность на 4–5★, аккуратный ответ на 2★ + «нужна ручная проверка».</div>
+            <div class="flow__route"><span>Schedule</span> в†’ отзывы/сообщения в†’ <span>шаблон / AI</span> в†’ черновик + метка</div>
+            <div class="flow__result"><strong>пример результата (демо Ozon)</strong>3 отзыва обработано: благодарность на 4–5в�…, аккуратный ответ на 2в�… + «нужна ручная проверка».</div>
           </article>
 
           <article class="flow">
@@ -262,8 +262,8 @@
               <span class="flow__badge">демо готово</span>
             </div>
             <p>Сводка по операциям: продажи, возвраты, комиссия, логистика, итог к выплате.</p>
-            <div class="flow__route"><span>Schedule</span> → операции → <span>сводка</span> → Google Sheets / Telegram</div>
-            <div class="flow__result"><strong>пример результата (демо Ozon)</strong>Период 7 дней: 3 продажи, 1 возврат, выручка 6 380 ₽, к выплате 4 818 ₽.</div>
+            <div class="flow__route"><span>Schedule</span> в†’ операции в†’ <span>сводка</span> в†’ Google Sheets / Telegram</div>
+            <div class="flow__result"><strong>пример результата (демо Ozon)</strong>Период 7 дней: 3 продажи, 1 возврат, выручка 6 380 в‚Ѕ, к выплате 4 818 в‚Ѕ.</div>
           </article>
 
           <article class="flow">
@@ -272,7 +272,7 @@
               <span class="flow__badge flow__badge--plan">под задачу</span>
             </div>
             <p>Уведомление о новых сообщениях/заказах, черновик ответа, фиксация обращения в таблицу.</p>
-            <div class="flow__route"><span>Trigger</span> → сообщение Avito → <span>черновик / уведомление</span> → Telegram / Sheets</div>
+            <div class="flow__route"><span>Trigger</span> в†’ сообщение Avito в†’ <span>черновик / уведомление</span> в†’ Telegram / Sheets</div>
             <div class="flow__result"><strong>что получаете</strong>Быстрый ответ на входящее обращение и понятный лог, кто писал и что нужно сделать.</div>
           </article>
 
@@ -282,7 +282,7 @@
               <span class="flow__badge flow__badge--plan">под задачу</span>
             </div>
             <p>Сбор цен конкурентов по списку ссылок/товаров и отчёт об отклонениях. Для тех, кто продаёт авто/запчасти или следит за рынком вручную.</p>
-            <div class="flow__route"><span>Schedule</span> → источники/таблица → <span>сравнение</span> → отчёт об отклонениях</div>
+            <div class="flow__route"><span>Schedule</span> в†’ источники/таблица в†’ <span>сравнение</span> в†’ отчёт об отклонениях</div>
             <div class="flow__result"><strong>что получаете</strong>Таблица/уведомление: где цена ушла вниз/вверх и на сколько.</div>
           </article>
         </div>
@@ -330,7 +330,7 @@
         <div class="price-box">
           <div>
             <h3>Настройка сценария</h3>
-            <div class="price-tag">от 15 000 ₽ <small>/ сценарий</small></div>
+            <div class="price-tag">от 15 000 в‚Ѕ <small>/ сценарий</small></div>
             <p>Точная цена зависит от задачи: один сценарий с уведомлением или связка (например, заказы + отзывы + отчёт в Google Sheets).</p>
             <p class="price-note">Предоплата 50%. Остальное — после теста и передачи.</p>
           </div>
@@ -343,7 +343,7 @@
               <li>тест на ваших данных</li>
               <li>короткая инструкция</li>
             </ul>
-            <p class="price-note">Сопровождение и доработки — по договорённости (обычно 3–5 тыс. ₽/мес).</p>
+            <p class="price-note">Сопровождение и доработки — по договорённости (обычно 3–5 тыс. в‚Ѕ/мес).</p>
           </div>
         </div>
       </div>
