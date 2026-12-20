@@ -134,6 +134,12 @@
   .flow:hover .flow__num { text-shadow: 0 0 14px color-mix(in srgb, var(--accent) 65%, transparent); }
   .pain:hover .pain__tag { text-shadow: 0 0 12px color-mix(in srgb, var(--accent-2) 60%, transparent); }
   .step:hover .step__n { text-shadow: 0 0 14px color-mix(in srgb, var(--accent) 65%, transparent); }
+
+  /* smoke/ fluid background visibility */
+  html { background: var(--bg); }
+  body { background: transparent; position: relative; }
+  #fluid { position: fixed; inset: 0; width: 100%; height: 100%; z-index: 0; pointer-events: none; }
+  .site-header, main, .site-footer { position: relative; z-index: 1; }
 </style>
 </head>
 <body>
