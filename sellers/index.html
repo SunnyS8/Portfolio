@@ -1,0 +1,348 @@
+<!DOCTYPE html>
+<html lang="ru" data-theme="dark">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>РђРІС‚РѕРјР°С‚РёР·Р°С†РёСЏ РґР»СЏ СЃРµР»Р»РµСЂРѕРІ Ozon / WB вЂ” n8n, РѕС‚С‡С‘С‚С‹, СѓРІРµРґРѕРјР»РµРЅРёСЏ</title>
+<meta name="description" content="РќР°СЃС‚СЂРѕР№РєР° Р°РІС‚РѕРјР°С‚РёР·Р°С†РёРё РґР»СЏ РїСЂРѕРґР°РІС†РѕРІ Ozon Рё Wildberries: РјРѕРЅРёС‚РѕСЂРёРЅРі С†РµРЅ, СѓРІРµРґРѕРјР»РµРЅРёСЏ Рѕ Р·Р°РєР°Р·Р°С…, С‡РµСЂРЅРѕРІРёРєРё РѕС‚РІРµС‚РѕРІ РЅР° РѕС‚Р·С‹РІС‹, С„РёРЅРѕС‚С‡С‘С‚С‹ РІ Google Sheets/Telegram. Р”РµРјРѕ-СЃС†РµРЅР°СЂРёРё РЅР° n8n." />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="../styles.css" />
+<style>
+  .lead { color: var(--muted); max-width: 780px; }
+  .demo-note {
+    display: flex; gap: 12px; align-items: flex-start;
+    border: 1px dashed color-mix(in srgb, var(--accent-2) 45%, transparent);
+    background: color-mix(in srgb, var(--accent-2) 8%, transparent);
+    border-radius: var(--radius); padding: 16px 18px; margin: 22px 0 0;
+    max-width: 860px; font-size: 14.5px; color: var(--muted);
+  }
+  .demo-note strong { color: var(--accent-2); }
+  .panel {
+    border: 1px solid var(--line); border-left: 3px solid var(--accent);
+    border-radius: 0 var(--radius) var(--radius) 0;
+    background: color-mix(in srgb, var(--bg-soft) 70%, transparent);
+    padding: 22px 24px; max-width: 860px; margin-top: 24px;
+  }
+  .panel p { margin: 0 0 12px; color: var(--muted); }
+  .panel p:last-child { margin-bottom: 0; }
+  .panel strong { color: var(--text); }
+  .panel code { font-family: var(--font-mono); color: var(--accent); font-size: 13.5px; }
+
+  .pain-grid { display: grid; grid-template-columns: repeat(2, minmax(0,1fr)); gap: 18px; margin-top: 24px; }
+  @media (max-width: 760px) { .pain-grid { grid-template-columns: 1fr; } }
+  .pain {
+    border: 1px solid var(--line); border-radius: var(--radius);
+    background: color-mix(in srgb, var(--card) 82%, transparent);
+    padding: 20px 20px 18px;
+  }
+  .pain__tag { font-family: var(--font-mono); font-size: 12px; color: var(--accent-2); margin-bottom: 8px; display: block; }
+  .pain h3 { margin: 0 0 8px; font-size: 17px; }
+  .pain p { margin: 0; color: var(--muted); font-size: 14.5px; line-height: 1.6; }
+
+  .flow-grid { display: grid; grid-template-columns: repeat(2, minmax(0,1fr)); gap: 20px; margin-top: 26px; }
+  @media (max-width: 900px) { .flow-grid { grid-template-columns: 1fr; } }
+  .flow {
+    border: 1px solid var(--line); border-radius: var(--radius);
+    background: color-mix(in srgb, var(--card) 82%, transparent);
+    padding: 22px; box-shadow: var(--shadow);
+  }
+  .flow__head { display: flex; justify-content: space-between; gap: 12px; align-items: flex-start; margin-bottom: 14px; }
+  .flow__num { font-family: var(--font-mono); color: var(--accent); font-size: 13px; }
+  .flow__badge {
+    font-family: var(--font-mono); font-size: 11px; padding: 4px 8px; border-radius: 999px;
+    border: 1px solid color-mix(in srgb, var(--accent-2) 45%, transparent);
+    color: var(--accent-2); background: color-mix(in srgb, var(--accent-2) 8%, transparent); white-space: nowrap;
+  }
+  .flow h3 { margin: 4px 0 0; font-size: 18px; }
+  .flow__route {
+    font-family: var(--font-mono); font-size: 12.5px; line-height: 1.7;
+    color: var(--muted); padding: 12px 14px; border-radius: 10px;
+    background: color-mix(in srgb, var(--bg-soft) 75%, transparent);
+    border: 1px solid var(--line); margin: 12px 0;
+  }
+  .flow__route span { color: var(--accent); }
+  .flow p { margin: 0 0 10px; color: var(--muted); font-size: 14.5px; line-height: 1.6; }
+  .flow__result {
+    margin-top: 12px; padding: 12px 14px; border-radius: 10px;
+    border: 1px solid color-mix(in srgb, var(--accent-2) 28%, transparent);
+    background: color-mix(in srgb, var(--accent-2) 6%, transparent);
+    font-size: 13.5px; color: var(--muted);
+  }
+  .flow__result strong { color: var(--text); display: block; margin-bottom: 6px; font-size: 12px; font-family: var(--font-mono); text-transform: uppercase; letter-spacing: .4px; }
+
+  .steps { display: grid; grid-template-columns: repeat(4, minmax(0,1fr)); gap: 16px; margin-top: 24px; }
+  @media (max-width: 900px) { .steps { grid-template-columns: repeat(2, minmax(0,1fr)); } }
+  @media (max-width: 520px) { .steps { grid-template-columns: 1fr; } }
+  .step {
+    border: 1px solid var(--line); border-radius: var(--radius);
+    background: color-mix(in srgb, var(--bg-soft) 60%, transparent);
+    padding: 18px;
+  }
+  .step__n { font-family: var(--font-mono); color: var(--accent); font-size: 13px; margin-bottom: 8px; display: block; }
+  .step h3 { margin: 0 0 8px; font-size: 16px; }
+  .step p { margin: 0; color: var(--muted); font-size: 14px; line-height: 1.6; }
+
+  .price-box {
+    border: 1px solid color-mix(in srgb, var(--accent) 35%, transparent);
+    border-radius: var(--radius);
+    background: color-mix(in srgb, var(--card) 85%, transparent);
+    padding: 26px; margin-top: 24px; max-width: 860px;
+    display: grid; grid-template-columns: 1.2fr 1fr; gap: 24px;
+  }
+  @media (max-width: 760px) { .price-box { grid-template-columns: 1fr; } }
+  .price-box h3 { margin: 0 0 10px; font-size: 18px; }
+  .price-box p, .price-box li { color: var(--muted); font-size: 14.5px; line-height: 1.65; }
+  .price-box ul { margin: 10px 0 0; padding-left: 18px; }
+  .price-tag { font-family: var(--font-mono); font-size: 28px; color: var(--text); margin: 6px 0 4px; }
+  .price-tag small { font-size: 14px; color: var(--muted); font-weight: 400; }
+  .price-note { font-size: 13px; color: var(--comment); margin-top: 10px; }
+
+  .cta-row { display: flex; gap: 14px; flex-wrap: wrap; margin-top: 24px; align-items: center; }
+  .btn-ghost {
+    display: inline-flex; align-items: center; gap: 8px; padding: 11px 18px;
+    border-radius: 10px; border: 1px solid var(--line); color: var(--text);
+    text-decoration: none; font-size: 14px; font-family: var(--font-mono);
+  }
+  .btn-ghost:hover { border-color: var(--accent); color: var(--accent); }
+  .mini { font-size: 13px; color: var(--comment); margin-top: 14px; }
+</style>
+</head>
+<body>
+  <header class="site-header">
+    <div class="container nav">
+      <a class="brand" href="https://sunnys8.github.io/Portfolio/">
+        <span class="brand__dot"></span>
+        <span>Р°Р»РµРєСЃР°РЅРґСЂР°.dev</span>
+      </a>
+      <button class="nav__toggle" aria-label="РћС‚РєСЂС‹С‚СЊ РјРµРЅСЋ" aria-expanded="false">в‰Ў</button>
+      <nav class="nav__links" aria-label="РќР°РІРёРіР°С†РёСЏ">
+        <a href="#pains">Р‘РѕР»Рё</a>
+        <a href="#solutions">Р§С‚Рѕ РЅР°СЃС‚СЂР°РёРІР°СЋ</a>
+        <a href="#process">РљР°Рє СЂР°Р±РѕС‚Р°СЋ</a>
+        <a href="#price">РЎС‚РѕРёРјРѕСЃС‚СЊ</a>
+        <a href="#contact" class="nav__cta">РќР°РїРёСЃР°С‚СЊ</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="top">
+    <section class="hero">
+      <div class="container hero__inner">
+        <div class="hero__copy">
+          <p class="eyebrow"><span class="eyebrow__line"></span>n8n В· Ozon / WB В· Р°РІС‚РѕРјР°С‚РёР·Р°С†РёСЏ РґР»СЏ СЃРµР»Р»РµСЂРѕРІ</p>
+          <p class="hero__tag">// РјРµРЅСЊС€Рµ СЂСѓС‡РЅРѕР№ СЂСѓС‚РёРЅС‹ РІ РєР°Р±РёРЅРµС‚Рµ РїСЂРѕРґР°РІС†Р°</p>
+          <h1>РђРІС‚РѕРјР°С‚РёР·Р°С†РёСЏ<br><span class="accent">РґР»СЏ СЃРµР»Р»РµСЂРѕРІ</span></h1>
+          <p class="hero__subtitle">alexandra@sellers:~$ what_can_you_do</p>
+          <p class="hero__lead">РќР°СЃС‚СЂР°РёРІР°СЋ СЃС†РµРЅР°СЂРёРё, РєРѕС‚РѕСЂС‹Рµ Р·Р°Р±РёСЂР°СЋС‚ СЂСѓС‚РёРЅСѓ: РјРѕРЅРёС‚РѕСЂРёРЅРі С†РµРЅ, СѓРІРµРґРѕРјР»РµРЅРёСЏ Рѕ Р·Р°РєР°Р·Р°С…, С‡РµСЂРЅРѕРІРёРєРё РѕС‚РІРµС‚РѕРІ РЅР° РѕС‚Р·С‹РІС‹, С„РёРЅРѕС‚С‡С‘С‚С‹ РІ С‚Р°Р±Р»РёС†Сѓ РёР»Рё Telegram. Р Р°Р±РѕС‚Р°СЋ С‡РµСЂРµР· n8n Рё РѕС„РёС†РёР°Р»СЊРЅС‹Р№ API РјР°СЂРєРµС‚РїР»РµР№СЃРѕРІ.</p>
+          <div class="hero__actions">
+            <a class="btn btn--primary" href="https://t.me/SashaShyman">РќР°РїРёСЃР°С‚СЊ РІ Telegram</a>
+            <a class="btn btn--ghost" href="#solutions">РџРѕСЃРјРѕС‚СЂРµС‚СЊ СЃС†РµРЅР°СЂРёРё</a>
+          </div>
+          <ul class="hero__facts">
+            <li><span class="hero__fact-label">С„РѕСЂРјР°С‚</span><span class="hero__fact-value">n8n + API Ozon/WB</span></li>
+            <li><span class="hero__fact-label">СЂРµР·СѓР»СЊС‚Р°С‚</span><span class="hero__fact-value">СЃС†РµРЅР°СЂРёР№ РїРѕРґ РІР°С€ РєР°Р±РёРЅРµС‚</span></li>
+            <li><span class="hero__fact-label">СЃС‚Р°СЂС‚</span><span class="hero__fact-value">РѕС‚ 15 000 в‚Ѕ</span></li>
+          </ul>
+        </div>
+        <div class="hero__aside">
+          <div class="terminal">
+            <div class="terminal__bar">
+              <span class="terminal__dot"></span><span class="terminal__dot"></span><span class="terminal__dot"></span>
+              <span class="terminal__title">demo-workflow.sh</span>
+            </div>
+            <div class="terminal__body">
+<pre><span class="t-prompt">$</span> n8n run seller-kit --demo
+
+<span class="t-ok">вњ“</span> С†РµРЅС‹      5 SKU РїСЂРѕРІРµСЂРµРЅРѕ, 3 Р°Р»РµСЂС‚Р°
+<span class="t-ok">вњ“</span> Р·Р°РєР°Р·С‹    2 Р·Р°РєР°Р·Р° Р¶РґСѓС‚ СЃР±РѕСЂРєСѓ
+<span class="t-ok">вњ“</span> РѕС‚Р·С‹РІС‹    3 С‡РµСЂРЅРѕРІРёРєР° РѕС‚РІРµС‚Р° РіРѕС‚РѕРІРѕ
+<span class="t-ok">вњ“</span> С„РёРЅР°РЅСЃС‹   СЃРІРѕРґРєР° Р·Р° РїРµСЂРёРѕРґ: Рє РІС‹РїР»Р°С‚Рµ 4 818 в‚Ѕ
+
+<span class="t-dim"># РґРµРјРѕ РЅР° С‚РµСЃС‚РѕРІС‹С… РґР°РЅРЅС‹С…
+# Р±РѕРµРІРѕР№ СЂРµР¶РёРј вЂ” РїРѕСЃР»Рµ РїРѕРґРєР»СЋС‡РµРЅРёСЏ API-РєР»СЋС‡Р°</span></pre>
+            </div>
+          </div>
+          <div class="demo-note">
+            <strong>Р§РµСЃС‚РЅРѕ:</strong>
+            <span>РќРёР¶Рµ вЂ” РґРµРјРѕ-СЃС†РµРЅР°СЂРёРё РЅР° С‚РµСЃС‚РѕРІС‹С… РґР°РЅРЅС‹С…. Р РµР°Р»СЊРЅС‹Рµ С†РёС„СЂС‹ РїРѕСЏРІР»СЏСЋС‚СЃСЏ РїРѕСЃР»Рµ РїРѕРґРєР»СЋС‡РµРЅРёСЏ Рє РІР°С€РµРјСѓ РєР°Р±РёРЅРµС‚Сѓ Ozon/WB. Р¤РµР№РєРѕРІС‹С… РєРµР№СЃРѕРІ Рё В«СЃСЌРєРѕРЅРѕРјРёР»Рё РєР»РёРµРЅС‚Сѓ РјРёР»Р»РёРѕРЅВ» Р·РґРµСЃСЊ РЅРµС‚.</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="pains">
+      <div class="container">
+        <p class="eyebrow"><span class="eyebrow__line"></span>С‡С‚Рѕ РѕР±С‹С‡РЅРѕ Р±РѕР»РёС‚</p>
+        <h2>Р СѓС‚РёРЅР°, РєРѕС‚РѕСЂР°СЏ СЃСЉРµРґР°РµС‚ РІСЂРµРјСЏ</h2>
+        <p class="lead">Р‘РѕР»СЊС€СѓСЋ С‡Р°СЃС‚СЊ СЌС‚РѕРіРѕ РЅРµ РЅСѓР¶РЅРѕ РґРµР»Р°С‚СЊ СЂСѓРєР°РјРё РєР°Р¶РґС‹Р№ РґРµРЅСЊ. Р­С‚Рѕ Р·Р°РґР°С‡Рё РґР»СЏ СЃС†РµРЅР°СЂРёСЏ.</p>
+        <div class="pain-grid">
+          <article class="pain">
+            <span class="pain__tag">01 / С†РµРЅС‹</span>
+            <h3>РљРѕРЅРєСѓСЂРµРЅС‚С‹ РјРµРЅСЏСЋС‚ С†РµРЅСѓ, Р° РІС‹ СѓР·РЅР°С‘С‚Рµ РїРѕСЃР»РµРґРЅРёРј</h3>
+            <p>РџСЂРѕРІРµСЂСЏС‚СЊ РІСЂСѓС‡РЅСѓСЋ вЂ” РґРѕР»РіРѕ. РџСЂРѕС‰Рµ РїРѕР»СѓС‡Р°С‚СЊ СѓРІРµРґРѕРјР»РµРЅРёРµ, РєРѕРіРґР° РєРѕРЅРєСѓСЂРµРЅС‚ СѓС€С‘Р» РЅРёР¶Рµ РІР°С€РµРіРѕ РїРѕСЂРѕРіР°.</p>
+          </article>
+          <article class="pain">
+            <span class="pain__tag">02 / Р·Р°РєР°Р·С‹</span>
+            <h3>РќРѕРІС‹Р№ Р·Р°РєР°Р· СѓРІРёРґРµР»Рё РЅРµ СЃСЂР°Р·Сѓ</h3>
+            <p>РЈРІРµРґРѕРјР»РµРЅРёРµ Рѕ Р·Р°РєР°Р·Рµ В«Рє СЃР±РѕСЂРєРµВ» РІ Telegram РёР»Рё РїРѕС‡С‚Сѓ СЌРєРѕРЅРѕРјРёС‚ РІСЂРµРјСЏ РЅР° СЂСѓС‡РЅСѓСЋ РїСЂРѕРІРµСЂРєСѓ РєР°Р±РёРЅРµС‚Р°.</p>
+          </article>
+          <article class="pain">
+            <span class="pain__tag">03 / РѕС‚Р·С‹РІС‹</span>
+            <h3>РћС‚Р·С‹РІС‹ РєРѕРїСЏС‚СЃСЏ, РѕС‚РІРµС‡Р°С‚СЊ РЅРµРєРѕРіРґР°</h3>
+            <p>РЎС†РµРЅР°СЂРёР№ СЃРѕР±РёСЂР°РµС‚ РЅРѕРІС‹Рµ РѕС‚Р·С‹РІС‹ Рё РіРѕС‚РѕРІРёС‚ С‡РµСЂРЅРѕРІРёРє РѕС‚РІРµС‚Р°. Р’Р°Рј РѕСЃС‚Р°С‘С‚СЃСЏ РїСЂРѕРІРµСЂРёС‚СЊ Рё РѕС‚РїСЂР°РІРёС‚СЊ.</p>
+          </article>
+          <article class="pain">
+            <span class="pain__tag">04 / РѕС‚С‡С‘С‚</span>
+            <h3>Р¤РёРЅРѕС‚С‡С‘С‚ СЃРѕР±РёСЂР°РµС‚СЃСЏ СЂСѓРєР°РјРё</h3>
+            <p>Р’С‹СЂСѓС‡РєР°, РєРѕРјРёСЃСЃРёСЏ, Р»РѕРіРёСЃС‚РёРєР°, РІРѕР·РІСЂР°С‚С‹ Рё Рє РІС‹РїР»Р°С‚Рµ вЂ” РІ РѕРґРЅРѕР№ СЃРІРѕРґРєРµ РїРѕ СЂР°СЃРїРёСЃР°РЅРёСЋ, Р±РµР· РєРѕРїРёРїР°СЃС‚Р° РёР· РєР°Р±РёРЅРµС‚Р°.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section--soft" id="solutions">
+      <div class="container">
+        <p class="eyebrow"><span class="eyebrow__line"></span>РґРµРјРѕ-СЃС†РµРЅР°СЂРёРё</p>
+        <h2>Р§С‚Рѕ СЏ РЅР°СЃС‚СЂР°РёРІР°СЋ</h2>
+        <p class="lead">4 Р±Р°Р·РѕРІС‹С… СЃС†РµРЅР°СЂРёСЏ, РєРѕС‚РѕСЂС‹Рµ РјРѕР¶РЅРѕ СЃРѕР±СЂР°С‚СЊ РїРѕРґ РІР°С€ РєР°Р±РёРЅРµС‚. РќРёР¶Рµ вЂ” РґРµРјРѕ-Р»РѕРіРёРєР° РЅР° С‚РµСЃС‚РѕРІС‹С… РґР°РЅРЅС‹С… (СЂРµР°Р»СЊРЅС‹Р№ Р·Р°РїСѓСЃРє вЂ” РїРѕСЃР»Рµ РїРѕРґРєР»СЋС‡РµРЅРёСЏ API).</p>
+
+        <div class="flow-grid">
+          <article class="flow">
+            <div class="flow__head">
+              <div><div class="flow__num">СЃС†РµРЅР°СЂРёР№ 01</div><h3>РњРѕРЅРёС‚РѕСЂРёРЅРі С†РµРЅ</h3></div>
+              <span class="flow__badge">РґРµРјРѕ РіРѕС‚РѕРІРѕ</span>
+            </div>
+            <p>РџСЂРѕРІРµСЂРєР° С†РµРЅ РїРѕ СЃРїРёСЃРєСѓ С‚РѕРІР°СЂРѕРІ Рё СѓРІРµРґРѕРјР»РµРЅРёРµ, РµСЃР»Рё РєРѕРЅРєСѓСЂРµРЅС‚ РЅРёР¶Рµ.</p>
+            <div class="flow__route"><span>Schedule</span> в†’ С†РµРЅС‹/С‚РѕРІР°СЂС‹ в†’ <span>IF</span> РєРѕРЅРєСѓСЂРµРЅС‚ РґРµС€РµРІР»Рµ в†’ СѓРІРµРґРѕРјР»РµРЅРёРµ</div>
+            <div class="flow__result"><strong>РїСЂРёРјРµСЂ СЂРµР·СѓР»СЊС‚Р°С‚Р°</strong>3 С‚РѕРІР°СЂР° СЃ РѕС‚РєР»РѕРЅРµРЅРёРµРј. РЎРѕРѕР±С‰РµРЅРёРµ: С‚РѕРІР°СЂ, С†РµРЅР° РєРѕРЅРєСѓСЂРµРЅС‚Р°, РІР°С€Р° С†РµРЅР°, СЂР°Р·РЅРёС†Р°.</div>
+          </article>
+
+          <article class="flow">
+            <div class="flow__head">
+              <div><div class="flow__num">СЃС†РµРЅР°СЂРёР№ 02</div><h3>РќРѕРІС‹Рµ Р·Р°РєР°Р·С‹</h3></div>
+              <span class="flow__badge">РґРµРјРѕ РіРѕС‚РѕРІРѕ</span>
+            </div>
+            <p>РЎР±РѕСЂ РЅРѕРІС‹С… Р·Р°РєР°Р·РѕРІ Рё СѓРІРµРґРѕРјР»РµРЅРёРµ С‚РѕР»СЊРєРѕ РїРѕ С‚РµРј, РєРѕС‚РѕСЂС‹Рµ Р¶РґСѓС‚ СЃР±РѕСЂРєСѓ.</p>
+            <div class="flow__route"><span>Schedule</span> в†’ Р·Р°РєР°Р·С‹ в†’ <span>IF</span> Р¶РґС‘С‚ СЃР±РѕСЂРєСѓ в†’ СѓРІРµРґРѕРјР»РµРЅРёРµ РІ Telegram/С‚Р°Р±Р»РёС†Сѓ</div>
+            <div class="flow__result"><strong>РїСЂРёРјРµСЂ СЂРµР·СѓР»СЊС‚Р°С‚Р°</strong>2 Р·Р°РєР°Р·Р° Рє СЃР±РѕСЂРєРµ: РЅРѕРјРµСЂ, С‚РѕРІР°СЂ, СЃСѓРјРјР°, РіРѕСЂРѕРґ.</div>
+          </article>
+
+          <article class="flow">
+            <div class="flow__head">
+              <div><div class="flow__num">СЃС†РµРЅР°СЂРёР№ 03</div><h3>РћС‚Р·С‹РІС‹ Рё С‡РµСЂРЅРѕРІРёРєРё РѕС‚РІРµС‚РѕРІ</h3></div>
+              <span class="flow__badge">РґРµРјРѕ РіРѕС‚РѕРІРѕ</span>
+            </div>
+            <p>РЎР±РѕСЂ РЅРѕРІС‹С… РѕС‚Р·С‹РІРѕРІ Рё РїРѕРґРіРѕС‚РѕРІРєР° С‡РµСЂРЅРѕРІРёРєР° РѕС‚РІРµС‚Р°. РќРµРіР°С‚РёРІРЅС‹Рµ РїРѕРјРµС‡Р°СЋС‚СЃСЏ РґР»СЏ СЂСѓС‡РЅРѕР№ РїСЂРѕРІРµСЂРєРё.</p>
+            <div class="flow__route"><span>Schedule</span> в†’ РѕС‚Р·С‹РІС‹ в†’ <span>С€Р°Р±Р»РѕРЅ / AI</span> в†’ С‡РµСЂРЅРѕРІРёРє РѕС‚РІРµС‚Р° + РјРµС‚РєР°</div>
+            <div class="flow__result"><strong>РїСЂРёРјРµСЂ СЂРµР·СѓР»СЊС‚Р°С‚Р°</strong>3 РѕС‚Р·С‹РІР° РѕР±СЂР°Р±РѕС‚Р°РЅРѕ: Р±Р»Р°РіРѕРґР°СЂРЅРѕСЃС‚СЊ РЅР° 4вЂ“5в…, Р°РєРєСѓСЂР°С‚РЅС‹Р№ РѕС‚РІРµС‚ РЅР° 2в… + В«РЅСѓР¶РЅР° СЂСѓС‡РЅР°СЏ РїСЂРѕРІРµСЂРєР°В».</div>
+          </article>
+
+          <article class="flow">
+            <div class="flow__head">
+              <div><div class="flow__num">СЃС†РµРЅР°СЂРёР№ 04</div><h3>Р¤РёРЅРѕС‚С‡С‘С‚ Р·Р° РїРµСЂРёРѕРґ</h3></div>
+              <span class="flow__badge">РґРµРјРѕ РіРѕС‚РѕРІРѕ</span>
+            </div>
+            <p>РЎРІРѕРґРєР° РїРѕ РѕРїРµСЂР°С†РёСЏРј: РїСЂРѕРґР°Р¶Рё, РІРѕР·РІСЂР°С‚С‹, РєРѕРјРёСЃСЃРёСЏ, Р»РѕРіРёСЃС‚РёРєР°, РёС‚РѕРі Рє РІС‹РїР»Р°С‚Рµ.</p>
+            <div class="flow__route"><span>Schedule</span> в†’ РѕРїРµСЂР°С†РёРё Ozon в†’ <span>СЃРІРѕРґРєР°</span> в†’ Google Sheets / Telegram</div>
+            <div class="flow__result"><strong>РїСЂРёРјРµСЂ СЂРµР·СѓР»СЊС‚Р°С‚Р°</strong>РџРµСЂРёРѕРґ 7 РґРЅРµР№: 3 РїСЂРѕРґР°Р¶Рё, 1 РІРѕР·РІСЂР°С‚, РІС‹СЂСѓС‡РєР° 6 380 в‚Ѕ, Рє РІС‹РїР»Р°С‚Рµ 4 818 в‚Ѕ.</div>
+          </article>
+        </div>
+
+        <div class="panel">
+          <p><strong>РўРµС…РЅРёС‡РµСЃРєР°СЏ Р±Р°Р·Р°.</strong> n8n + РѕС„РёС†РёР°Р»СЊРЅС‹Р№ API Ozon/WB. Р”Р»СЏ Р±РѕРµРІРѕРіРѕ СЂРµР¶РёРјР° РЅСѓР¶РЅС‹ Client ID Рё API-РєР»СЋС‡ РёР· РєР°Р±РёРЅРµС‚Р° РїСЂРѕРґР°РІС†Р°. РљР»СЋС‡Рё РїРµСЂРµРґР°СЋС‚СЃСЏ РІР°РјРё, РёСЃРїРѕР»СЊР·СѓСЋС‚СЃСЏ С‚РѕР»СЊРєРѕ РґР»СЏ РїРѕРґРєР»СЋС‡РµРЅРёСЏ СЃС†РµРЅР°СЂРёСЏ.</p>
+          <p><strong>Р§С‚Рѕ РјРѕР¶РЅРѕ РґРѕР±Р°РІРёС‚СЊ.</strong> Р’С‹РіСЂСѓР·РєСѓ РІ Google Sheets, СѓРІРµРґРѕРјР»РµРЅРёСЏ РІ Telegram, РєРѕРЅС‚СЂРѕР»СЊ РѕСЃС‚Р°С‚РєРѕРІ, РѕС‚С‡С‘С‚ РїРѕ РІРѕР·РІСЂР°С‚Р°Рј, СЃРІСЏР·РєСѓ СЃ РЅРµСЃРєРѕР»СЊРєРёРјРё РєР°Р±РёРЅРµС‚Р°РјРё.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="process">
+      <div class="container">
+        <p class="eyebrow"><span class="eyebrow__line"></span>РїСЂРѕС†РµСЃСЃ</p>
+        <h2>РљР°Рє СЌС‚Рѕ РїСЂРѕС…РѕРґРёС‚</h2>
+        <div class="steps">
+          <div class="step">
+            <span class="step__n">01</span>
+            <h3>РљРѕСЂРѕС‚РєРёР№ СЃРѕР·РІРѕРЅ</h3>
+            <p>15 РјРёРЅСѓС‚: С‡С‚Рѕ Р±РѕР»РёС‚, РєР°РєРѕР№ РєР°Р±РёРЅРµС‚, РєСѓРґР° СЃР»Р°С‚СЊ СЂРµР·СѓР»СЊС‚Р°С‚ (Telegram, С‚Р°Р±Р»РёС†Р°, РїРѕС‡С‚Р°).</p>
+          </div>
+          <div class="step">
+            <span class="step__n">02</span>
+            <h3>РџРѕРґРєР»СЋС‡РµРЅРёРµ</h3>
+            <p>Р’С‹ РґР°С‘С‚Рµ API-РєР»СЋС‡. РЇ СЃРѕР±РёСЂР°СЋ СЃС†РµРЅР°СЂРёР№ РїРѕРґ РІР°С€Сѓ Р·Р°РґР°С‡Сѓ.</p>
+          </div>
+          <div class="step">
+            <span class="step__n">03</span>
+            <h3>РўРµСЃС‚</h3>
+            <p>РџСЂРѕРІРµСЂСЏРµРј РЅР° СЂРµР°Р»СЊРЅС‹С… РґР°РЅРЅС‹С…, СЃРјРѕС‚СЂРёРј, С‡С‚Рѕ СѓРІРµРґРѕРјР»РµРЅРёСЏ Рё РѕС‚С‡С‘С‚ РїСЂРёС…РѕРґСЏС‚ РїСЂР°РІРёР»СЊРЅРѕ.</p>
+          </div>
+          <div class="step">
+            <span class="step__n">04</span>
+            <h3>РџРµСЂРµРґР°С‡Р°</h3>
+            <p>РџРµСЂРµРґР°СЋ СЃС†РµРЅР°СЂРёР№, РєРѕСЂРѕС‚РєСѓСЋ РёРЅСЃС‚СЂСѓРєС†РёСЋ Рё РѕСЃС‚Р°СЋСЃСЊ РЅР° СЃРІСЏР·СЊ РїРѕ РґРѕСЂР°Р±РѕС‚РєР°Рј.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section--soft" id="price">
+      <div class="container">
+        <p class="eyebrow"><span class="eyebrow__line"></span>СЃС‚РѕРёРјРѕСЃС‚СЊ</p>
+        <h2>РџСЂРѕР·СЂР°С‡РЅРѕ</h2>
+        <div class="price-box">
+          <div>
+            <h3>РќР°СЃС‚СЂРѕР№РєР° СЃС†РµРЅР°СЂРёСЏ</h3>
+            <div class="price-tag">РѕС‚ 15 000 в‚Ѕ <small>/ СЃС†РµРЅР°СЂРёР№</small></div>
+            <p>РўРѕС‡РЅР°СЏ С†РµРЅР° Р·Р°РІРёСЃРёС‚ РѕС‚ Р·Р°РґР°С‡Рё: РѕРґРёРЅ СЃС†РµРЅР°СЂРёР№ СЃ СѓРІРµРґРѕРјР»РµРЅРёРµРј РёР»Рё СЃРІСЏР·РєР° РёР· РЅРµСЃРєРѕР»СЊРєРёС… (РЅР°РїСЂРёРјРµСЂ, Р·Р°РєР°Р·С‹ + РѕСЃС‚Р°С‚РєРё + РѕС‚С‡С‘С‚ РІ Google Sheets).</p>
+            <p class="price-note">РџСЂРµРґРѕРїР»Р°С‚Р° 50%. РћСЃС‚Р°Р»СЊРЅРѕРµ вЂ” РїРѕСЃР»Рµ С‚РµСЃС‚Р° Рё РїРµСЂРµРґР°С‡Рё.</p>
+          </div>
+          <div>
+            <h3>Р§С‚Рѕ РІС…РѕРґРёС‚</h3>
+            <ul>
+              <li>СЃРѕР·РІРѕРЅ Рё СѓС‚РѕС‡РЅРµРЅРёРµ Р·Р°РґР°С‡Рё</li>
+              <li>РЅР°СЃС‚СЂРѕР№РєР° СЃС†РµРЅР°СЂРёСЏ РІ n8n</li>
+              <li>РїРѕРґРєР»СЋС‡РµРЅРёРµ Рє API Ozon/WB</li>
+              <li>С‚РµСЃС‚ РЅР° РІР°С€РёС… РґР°РЅРЅС‹С…</li>
+              <li>РєРѕСЂРѕС‚РєР°СЏ РёРЅСЃС‚СЂСѓРєС†РёСЏ</li>
+            </ul>
+            <p class="price-note">РЎРѕРїСЂРѕРІРѕР¶РґРµРЅРёРµ Рё РґРѕСЂР°Р±РѕС‚РєРё вЂ” РїРѕ РґРѕРіРѕРІРѕСЂС‘РЅРЅРѕСЃС‚Рё (РѕР±С‹С‡РЅРѕ 3вЂ“5 С‚С‹СЃ. в‚Ѕ/РјРµСЃ).</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="contact">
+      <div class="container">
+        <p class="eyebrow"><span class="eyebrow__line"></span>РєРѕРЅС‚Р°РєС‚</p>
+        <h2>РћР±СЃСѓРґРёРј Р·Р°РґР°С‡Сѓ</h2>
+        <p class="lead">РќР°РїРёС€РёС‚Рµ, РєР°РєРѕР№ РєР°Р±РёРЅРµС‚ (Ozon/WB), С‡С‚Рѕ С…РѕС‚РёС‚Рµ Р°РІС‚РѕРјР°С‚РёР·РёСЂРѕРІР°С‚СЊ Рё РєСѓРґР° РїСЂРёСЃС‹Р»Р°С‚СЊ СЂРµР·СѓР»СЊС‚Р°С‚. РћС‚РІРµС‡Сѓ С‡РµСЃС‚РЅРѕ вЂ” РїРѕРґРѕР№РґС‘С‚ Р»Рё СЃС†РµРЅР°СЂРёР№ РїРѕРґ РІР°С€Сѓ Р·Р°РґР°С‡Сѓ.</p>
+        <div class="cta-row">
+          <a class="btn btn--primary" href="https://t.me/SashaShyman">РќР°РїРёСЃР°С‚СЊ РІ Telegram</a>
+          <a class="btn-ghost" href="https://sunnys8.github.io/Portfolio/">РџРѕСЂС‚С„РѕР»РёРѕ Рё РєРµР№СЃС‹</a>
+          <a class="btn-ghost" href="https://github.com/SunnyS8">GitHub</a>
+        </div>
+        <p class="mini">РђР»РµРєСЃР°РЅРґСЂР° РЎР°СЂС‹С‡РµРІР° В· Р°РЅР°Р»РёС‚РёРєР° Рё Р°РІС‚РѕРјР°С‚РёР·Р°С†РёСЏ В· РЎС‚Р°РІСЂРѕРїРѕР»СЊ, СѓРґР°Р»С‘РЅРЅРѕ</p>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer__inner">
+      <span>В© 2026 РђР»РµРєСЃР°РЅРґСЂР° РЎР°СЂС‹С‡РµРІР°</span>
+      <span class="footer__note">Р»РµРЅРґРёРЅРі РґР»СЏ СЃРµР»Р»РµСЂРѕРІ В· РґРµРјРѕ-СЃС†РµРЅР°СЂРёРё РЅР° С‚РµСЃС‚РѕРІС‹С… РґР°РЅРЅС‹С…</span>
+    </div>
+  </footer>
+
+  <script>
+    const toggle = document.querySelector('.nav__toggle');
+    const links = document.querySelector('.nav__links');
+    if (toggle && links) {
+      toggle.addEventListener('click', () => {
+        const open = links.classList.toggle('is-open');
+        toggle.setAttribute('aria-expanded', open ? 'true' : 'false');
+      });
+    }
+  </script>
+</body>
+</html>
